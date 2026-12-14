@@ -27,10 +27,10 @@ export function CrosswordPlayer({ puzzle, submit, busy }: PlayerProps<CwPuzzle>)
   const filled = Object.values(val).filter(Boolean).length;
   return (
     <Card className="space-y-4">
-      <div className="flex flex-wrap items-center gap-2 text-sm text-slate-400">
+      <div className="flex flex-wrap items-center gap-2 text-sm text-muted">
         Typing direction:
         {(["across", "down"] as const).map((d) => (
-          <button key={d} onClick={() => setDir(d)} aria-pressed={dir === d} className={clsx("rounded-lg px-3 py-1 font-semibold capitalize", dir === d ? "bg-cool-500 text-ink-950" : "bg-white/5 text-slate-300")}>
+          <button key={d} onClick={() => setDir(d)} aria-pressed={dir === d} className={clsx("rounded-lg px-3 py-1 font-semibold capitalize", dir === d ? "bg-brand-600 text-white" : "bg-surface-2 text-fg-2")}>
             {d}
           </button>
         ))}
@@ -43,7 +43,7 @@ export function CrosswordPlayer({ puzzle, submit, busy }: PlayerProps<CwPuzzle>)
               if (!cells.has(k)) return <div key={k} className="h-9 w-9" />;
               return (
                 <div key={k} className="relative h-9 w-9">
-                  {numAt.has(k) && <span className="pointer-events-none absolute left-0.5 top-0 text-[9px] font-bold text-slate-500">{numAt.get(k)}</span>}
+                  {numAt.has(k) && <span className="pointer-events-none absolute left-0.5 top-0 text-[9px] font-bold text-subtle">{numAt.get(k)}</span>}
                   <input
                     ref={(el) => {
                       refs.current[k] = el;
@@ -59,7 +59,7 @@ export function CrosswordPlayer({ puzzle, submit, busy }: PlayerProps<CwPuzzle>)
                     onKeyDown={(e) => {
                       if (e.key === "Backspace" && !val[k]) move(k, -1);
                     }}
-                    className="h-9 w-9 rounded bg-slate-100 text-center text-lg font-bold uppercase text-ink-950 outline-none focus:bg-cool-300"
+                    className="h-9 w-9 rounded bg-surface-2 text-center text-lg font-bold uppercase text-white outline-none focus:bg-brand-500"
                   />
                 </div>
               );
@@ -70,15 +70,15 @@ export function CrosswordPlayer({ puzzle, submit, busy }: PlayerProps<CwPuzzle>)
       <div className="grid gap-4 sm:grid-cols-2">
         {(["across", "down"] as const).map((d) => (
           <div key={d}>
-            <div className="mb-1 text-xs font-bold uppercase tracking-wider text-slate-400">{d}</div>
-            <ol className="space-y-1 text-sm text-slate-300">
+            <div className="mb-1 text-xs font-bold uppercase tracking-wider text-muted">{d}</div>
+            <ol className="space-y-1 text-sm text-fg-2">
               {puzzle.entries
                 .filter((e) => e.dir === d)
                 .sort((a, b) => a.n - b.n)
                 .map((e) => (
                   <li key={`${e.n}${d}`}>
-                    <button onClick={() => { setDir(d); refs.current[`${e.row},${e.col}`]?.focus(); }} className="text-left hover:text-white">
-                      <b className="text-white">{e.n}.</b> {e.clue} ({e.length})
+                    <button onClick={() => { setDir(d); refs.current[`${e.row},${e.col}`]?.focus(); }} className="text-left hover:text-fg">
+                      <b className="text-fg">{e.n}.</b> {e.clue} ({e.length})
                     </button>
                   </li>
                 ))}
@@ -105,20 +105,20 @@ export function InstallationPlayer({ puzzle, submit, busy }: PlayerProps<IcPuzzl
       <Progress value={(phase / 3) * 100} label="Challenge progress" />
       {phase === 0 && (
         <div className="space-y-3">
-          <div className="font-semibold text-white">Phase 1 · Sequence the installation</div>
+          <div className="font-semibold text-fg">Phase 1 · Sequence the installation</div>
           <OrderInput items={puzzle.steps.map((s) => ({ id: s, text: s }))} order={steps} setOrder={setSteps} locked={false} />
           <Button size="lg" onClick={() => setPhase(1)}>Next: inspect a finished job</Button>
         </div>
       )}
       {phase === 1 && (
         <div className="space-y-3">
-          <div className="font-semibold text-white">Phase 2 · Final inspection — flag every mistake</div>
-          <p className="text-sm text-slate-400">You&apos;re checking another crew&apos;s install. Flag only real problems.</p>
+          <div className="font-semibold text-fg">Phase 2 · Final inspection — flag every mistake</div>
+          <p className="text-sm text-muted">You&apos;re checking another crew&apos;s install. Flag only real problems.</p>
           <div className="grid gap-2">
             {puzzle.inspection.map((x) => (
-              <label key={x.id} className={clsx("flex cursor-pointer items-center gap-3 rounded-xl border p-3 text-sm", mistakes.includes(x.id) ? "border-bad-400/50 bg-bad-500/10 text-white" : "border-white/10 text-slate-200")}>
-                <input type="checkbox" className="h-5 w-5 accent-red-400" checked={mistakes.includes(x.id)} onChange={() => setMistakes(mistakes.includes(x.id) ? mistakes.filter((m) => m !== x.id) : [...mistakes, x.id])} />
-                <Search size={16} className="shrink-0 text-slate-500" /> {x.label}
+              <label key={x.id} className={clsx("flex cursor-pointer items-center gap-3 rounded-xl border p-3 text-sm", mistakes.includes(x.id) ? "border-bad-200 bg-bad-50 text-fg" : "border-line text-fg")}>
+                <input type="checkbox" className="h-5 w-5 accent-bad-500" checked={mistakes.includes(x.id)} onChange={() => setMistakes(mistakes.includes(x.id) ? mistakes.filter((m) => m !== x.id) : [...mistakes, x.id])} />
+                <Search size={16} className="shrink-0 text-subtle" /> {x.label}
               </label>
             ))}
           </div>
@@ -127,13 +127,13 @@ export function InstallationPlayer({ puzzle, submit, busy }: PlayerProps<IcPuzzl
       )}
       {phase === 2 && (
         <div className="space-y-4">
-          <div className="font-semibold text-white">Phase 3 · Make the call</div>
+          <div className="font-semibold text-fg">Phase 3 · Make the call</div>
           {puzzle.decisions.map((d, i) => (
             <fieldset key={d.id} className="space-y-2">
-              <legend className="mb-1 text-sm font-semibold text-slate-200">{d.prompt}</legend>
+              <legend className="mb-1 text-sm font-semibold text-fg">{d.prompt}</legend>
               {d.options.map((o, j) => (
-                <label key={j} className={clsx("flex cursor-pointer items-center gap-3 rounded-xl border p-3 text-sm", decisions[i] === j ? "border-cool-400 bg-cool-500/10 text-white" : "border-white/10 text-slate-300")}>
-                  <input type="radio" name={d.id} className="h-4 w-4 accent-sky-400" checked={decisions[i] === j} onChange={() => setDecisions(decisions.map((x, k) => (k === i ? j : x)))} />
+                <label key={j} className={clsx("flex cursor-pointer items-center gap-3 rounded-xl border p-3 text-sm", decisions[i] === j ? "border-brand-500 bg-brand-50 text-fg" : "border-line text-fg-2")}>
+                  <input type="radio" name={d.id} className="h-4 w-4 accent-brand-600" checked={decisions[i] === j} onChange={() => setDecisions(decisions.map((x, k) => (k === i ? j : x)))} />
                   {o}
                 </label>
               ))}
@@ -171,17 +171,17 @@ export function SpeedRoundPlayer({ puzzle, submit, busy }: PlayerProps<SrPuzzle>
     answers.current.push({ id: q.id, response: r });
     setI(i + 1);
   };
-  if (!q || left <= 0) return <Card className="text-center text-slate-300">{busy ? "Scoring…" : "Time!"}</Card>;
+  if (!q || left <= 0) return <Card className="text-center text-fg-2">{busy ? "Scoring…" : "Time!"}</Card>;
   return (
     <Card className="space-y-5">
       <div className="flex items-center justify-between">
-        <span className="text-sm text-slate-400">Question {i + 1}</span>
-        <span className={clsx("flex items-center gap-1 font-mono text-2xl font-bold", left <= 10 ? "text-bad-400" : "text-white")}>
+        <span className="text-sm text-muted">Question {i + 1}</span>
+        <span className={clsx("flex items-center gap-1 font-mono text-2xl font-bold", left <= 10 ? "text-bad-700" : "text-fg")}>
           <Timer size={22} /> {left}s
         </span>
       </div>
       <Progress value={(left / puzzle.seconds) * 100} color={left <= 10 ? "bg-bad-400" : "bg-heat-400"} label="Time remaining" />
-      <h2 className="font-display text-xl font-semibold text-white">{q.prompt}</h2>
+      <h2 className="font-display text-xl font-semibold text-fg">{q.prompt}</h2>
       {q.type === "truefalse" ? (
         <div className="grid grid-cols-2 gap-3">
           <Button size="lg" variant="secondary" onClick={() => answer(true)}>True</Button>
@@ -190,7 +190,7 @@ export function SpeedRoundPlayer({ puzzle, submit, busy }: PlayerProps<SrPuzzle>
       ) : q.type === "single" ? (
         <div className="grid gap-2">
           {q.options.map((o) => (
-            <button key={o.id} onClick={() => answer(o.id)} className="focus-ring min-h-12 rounded-xl border-2 border-white/10 bg-white/[0.03] px-4 py-2 text-left text-slate-100 hover:border-cool-400">
+            <button key={o.id} onClick={() => answer(o.id)} className="focus-ring min-h-12 rounded-xl border-2 border-line bg-surface-2 px-4 py-2 text-left text-fg hover:border-brand-500">
               {o.text}
             </button>
           ))}
@@ -225,23 +225,23 @@ export function MysteryPlayer({ runId, puzzle, submit, busy }: PlayerProps<MyPuz
   return (
     <div className="grid gap-4 lg:grid-cols-[1fr_280px]">
       <Card className="space-y-4">
-        <div className="text-sm italic text-slate-400">{puzzle.intro}</div>
+        <div className="text-sm italic text-muted">{puzzle.intro}</div>
         {story.map((s, i) => (
           <div key={i} className="animate-rise space-y-2">
-            {s.choice && <div className="text-sm font-semibold text-cool-300">→ {s.choice}</div>}
+            {s.choice && <div className="text-sm font-semibold text-brand-700">→ {s.choice}</div>}
             {s.warning && (
-              <div className="flex gap-2 rounded-xl border border-bad-400/40 bg-bad-500/10 p-3 text-sm text-red-100">
+              <div className="flex gap-2 rounded-xl border border-bad-200 bg-bad-50 p-3 text-sm text-bad-800">
                 <AlertTriangle size={16} className="mt-0.5 shrink-0" /> {s.warning}
               </div>
             )}
-            <p className="leading-relaxed text-slate-200">{s.text}</p>
+            <p className="leading-relaxed text-fg">{s.text}</p>
           </div>
         ))}
         {err && <Notice tone="bad">{err}</Notice>}
         {node.end ? (
           <div className="space-y-2">
             {node.end.options.map((o) => (
-              <button key={o.id} disabled={busy} onClick={() => submit({ ending: o.id })} className="focus-ring block w-full rounded-xl border-2 border-white/10 bg-white/[0.03] p-3 text-left text-slate-100 hover:border-cool-400">
+              <button key={o.id} disabled={busy} onClick={() => submit({ ending: o.id })} className="focus-ring block w-full rounded-xl border-2 border-line bg-surface-2 p-3 text-left text-fg hover:border-brand-500">
                 {o.text}
               </button>
             ))}
@@ -249,7 +249,7 @@ export function MysteryPlayer({ runId, puzzle, submit, busy }: PlayerProps<MyPuz
         ) : (
           <div className="grid gap-2">
             {node.choices.map((c, i) => (
-              <button key={i} disabled={going} onClick={() => choose(i)} className="focus-ring rounded-xl border-2 border-white/10 bg-white/[0.03] p-3 text-left text-slate-100 hover:border-cool-400 disabled:opacity-50">
+              <button key={i} disabled={going} onClick={() => choose(i)} className="focus-ring rounded-xl border-2 border-line bg-surface-2 p-3 text-left text-fg hover:border-brand-500 disabled:opacity-50">
                 {c.text}
               </button>
             ))}
@@ -257,15 +257,15 @@ export function MysteryPlayer({ runId, puzzle, submit, busy }: PlayerProps<MyPuz
         )}
       </Card>
       <Card>
-        <div className="mb-2 font-semibold text-white">Clue notebook</div>
+        <div className="mb-2 font-semibold text-fg">Clue notebook</div>
         {clues.length ? (
-          <ul className="space-y-2 text-sm text-volt-400">
+          <ul className="space-y-2 text-sm text-volt-700">
             {clues.map((c) => (
               <li key={c}>• {c}</li>
             ))}
           </ul>
         ) : (
-          <p className="text-sm text-slate-500">Clues you uncover will appear here.</p>
+          <p className="text-sm text-subtle">Clues you uncover will appear here.</p>
         )}
       </Card>
     </div>

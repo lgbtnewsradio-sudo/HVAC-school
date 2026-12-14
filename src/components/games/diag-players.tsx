@@ -46,17 +46,17 @@ export function FindTheFaultPlayer({ runId, puzzle, submit, busy }: PlayerProps<
       </Notice>
       <div className="grid gap-3 sm:grid-cols-2">
         {r.components.map((c) => (
-          <div key={c.id} className={clsx("rounded-2xl border-2 p-4", pick === c.id ? "border-cool-400 bg-cool-500/10" : "border-white/10 bg-white/[0.02]")}>
-            <div className="font-semibold text-white">{c.label}</div>
-            <div className="text-xs text-slate-500">Test: {c.test}</div>
+          <div key={c.id} className={clsx("rounded-2xl border-2 p-4", pick === c.id ? "border-brand-500 bg-brand-50" : "border-line bg-surface-2")}>
+            <div className="font-semibold text-fg">{c.label}</div>
+            <div className="text-xs text-subtle">Test: {c.test}</div>
             {results[c.id] ? (
-              <div className="mt-2 rounded-lg bg-ink-900 p-2 font-mono text-sm text-volt-400">{results[c.id]}</div>
+              <div className="mt-2 rounded-lg screen p-2 font-mono text-sm text-volt-700">{results[c.id]}</div>
             ) : (
               <Button size="sm" variant="secondary" className="mt-2" disabled={used >= puzzle.tokens} onClick={() => test(c.id)}>
                 Run test
               </Button>
             )}
-            <button onClick={() => setPick(c.id)} aria-pressed={pick === c.id} className="focus-ring mt-2 block text-sm font-semibold text-cool-300 hover:text-cool-200">
+            <button onClick={() => setPick(c.id)} aria-pressed={pick === c.id} className="focus-ring mt-2 block text-sm font-semibold text-brand-700 hover:text-brand-700">
               {pick === c.id ? "✓ Marked as failed" : "Mark as the failed part"}
             </button>
           </div>
@@ -89,7 +89,7 @@ export function PressureDetectivePlayer({ puzzle, submit, busy }: PlayerProps<Pd
     if (i + 1 >= puzzle.cases.length) submit(a);
     else setI(i + 1);
   }
-  const field = "focus-ring h-12 w-full rounded-xl border border-white/10 bg-ink-800 px-3 text-lg font-bold text-white";
+  const field = "focus-ring h-12 w-full rounded-xl border border-line bg-surface px-3 text-lg font-bold text-fg";
   return (
     <Card className="space-y-4">
       <div className="flex flex-wrap items-center gap-2">
@@ -98,53 +98,53 @@ export function PressureDetectivePlayer({ puzzle, submit, busy }: PlayerProps<Pd
         </Pill>
         <Pill tone="cool">{c.refrigerant}</Pill>
         <Pill>{c.metering}</Pill>
-        <span className="text-sm text-slate-400">
+        <span className="text-sm text-muted">
           Outdoor {c.outdoor} °F · Return air {c.returnAir} °F
         </span>
       </div>
       <div className="grid gap-3 sm:grid-cols-2">
-        <div className="rounded-2xl border border-cool-400/30 bg-cool-500/[0.07] p-4 font-mono">
-          <div className="text-xs font-bold uppercase tracking-wider text-cool-300">Low side</div>
-          <div className="mt-2 text-sm text-slate-300">Suction pressure</div>
-          <div className="text-2xl font-bold text-white">{c.suction} psig</div>
-          <div className="mt-2 text-sm text-slate-300">Suction line temp</div>
-          <div className="text-2xl font-bold text-white">{c.suctionLine} °F</div>
+        <div className="rounded-2xl border border-brand-200 bg-brand-50 p-4 font-mono">
+          <div className="text-xs font-bold uppercase tracking-wider text-brand-700">Low side</div>
+          <div className="mt-2 text-sm text-fg-2">Suction pressure</div>
+          <div className="text-2xl font-bold text-fg">{c.suction} psig</div>
+          <div className="mt-2 text-sm text-fg-2">Suction line temp</div>
+          <div className="text-2xl font-bold text-fg">{c.suctionLine} °F</div>
         </div>
-        <div className="rounded-2xl border border-heat-400/30 bg-heat-500/[0.07] p-4 font-mono">
-          <div className="text-xs font-bold uppercase tracking-wider text-heat-400">High side</div>
-          <div className="mt-2 text-sm text-slate-300">Liquid pressure</div>
-          <div className="text-2xl font-bold text-white">{c.liquid} psig</div>
-          <div className="mt-2 text-sm text-slate-300">Liquid line temp</div>
-          <div className="text-2xl font-bold text-white">{c.liquidLine} °F</div>
+        <div className="rounded-2xl border border-heat-200 bg-heat-50 p-4 font-mono">
+          <div className="text-xs font-bold uppercase tracking-wider text-heat-700">High side</div>
+          <div className="mt-2 text-sm text-fg-2">Liquid pressure</div>
+          <div className="text-2xl font-bold text-fg">{c.liquid} psig</div>
+          <div className="mt-2 text-sm text-fg-2">Liquid line temp</div>
+          <div className="text-2xl font-bold text-fg">{c.liquidLine} °F</div>
         </div>
       </div>
-      <button onClick={() => setChart(!chart)} className="focus-ring text-sm font-semibold text-cool-300 hover:text-cool-200">
+      <button onClick={() => setChart(!chart)} className="focus-ring text-sm font-semibold text-brand-700 hover:text-brand-700">
         {chart ? "Hide" : "Show"} R-410A PT chart
       </button>
       {chart && (
-        <div className="grid grid-cols-3 gap-1 rounded-xl bg-ink-900 p-3 font-mono text-xs sm:grid-cols-7">
+        <div className="grid grid-cols-3 gap-1 rounded-xl screen p-3 font-mono text-xs sm:grid-cols-7">
           {ptTable("R-410A").map(([t, p]) => (
-            <div key={t} className="rounded bg-white/[0.03] px-2 py-1 text-slate-300">
-              {t}°F <span className="text-white">{p}</span>
+            <div key={t} className="rounded bg-surface-2 px-2 py-1 text-fg-2">
+              {t}°F <span className="text-fg">{p}</span>
             </div>
           ))}
         </div>
       )}
       <div className="grid gap-3 sm:grid-cols-2">
         <label>
-          <span className="mb-1 block text-sm text-slate-300">Superheat (°F, ±2)</span>
+          <span className="mb-1 block text-sm text-fg-2">Superheat (°F, ±2)</span>
           <input className={field} inputMode="decimal" type="number" value={sh} onChange={(e) => setSh(e.target.value)} />
         </label>
         <label>
-          <span className="mb-1 block text-sm text-slate-300">Subcooling (°F, ±2)</span>
+          <span className="mb-1 block text-sm text-fg-2">Subcooling (°F, ±2)</span>
           <input className={field} inputMode="decimal" type="number" value={sc} onChange={(e) => setSc(e.target.value)} />
         </label>
       </div>
       <div>
-        <div className="mb-2 text-sm font-semibold text-white">Most likely condition</div>
+        <div className="mb-2 text-sm font-semibold text-fg">Most likely condition</div>
         <div className="grid gap-2 sm:grid-cols-2">
           {puzzle.diagnoses.map((d) => (
-            <button key={d.id} onClick={() => setDx(d.id)} aria-pressed={dx === d.id} className={clsx("focus-ring rounded-xl border-2 px-3 py-2 text-left text-sm", dx === d.id ? "border-cool-400 bg-cool-500/15 text-white" : "border-white/10 text-slate-200")}>
+            <button key={d.id} onClick={() => setDx(d.id)} aria-pressed={dx === d.id} className={clsx("focus-ring rounded-xl border-2 px-3 py-2 text-left text-sm", dx === d.id ? "border-brand-500 bg-brand-50 text-fg" : "border-line text-fg")}>
               {d.label}
             </button>
           ))}
@@ -177,8 +177,8 @@ export function RepairShopPlayer({ puzzle, submit, busy }: PlayerProps<RsPuzzle>
   }
   return (
     <Card className="space-y-5">
-      <div className="rounded-2xl border border-white/10 bg-[#f8fafc] p-4 text-ink-950">
-        <div className="flex justify-between text-xs font-bold uppercase tracking-wider text-slate-500">
+      <div className="rounded-2xl border border-line bg-[#f8fafc] p-4 text-white">
+        <div className="flex justify-between text-xs font-bold uppercase tracking-wider text-subtle">
           <span>Repair ticket {i + 1}/{puzzle.tickets.length}</span>
           <span>{t.customer}</span>
         </div>
@@ -191,19 +191,19 @@ export function RepairShopPlayer({ puzzle, submit, busy }: PlayerProps<RsPuzzle>
       </div>
       <div>
         <div className="mb-2 flex items-center justify-between">
-          <span className="text-sm font-semibold text-white">1. Pull parts from the truck (only what&apos;s needed — maybe none)</span>
+          <span className="text-sm font-semibold text-fg">1. Pull parts from the truck (only what&apos;s needed — maybe none)</span>
           <Pill tone={total ? "heat" : "slate"}>${total}</Pill>
         </div>
         <div className="flex flex-wrap gap-2">
           {puzzle.parts.map((p) => (
-            <button key={p.id} onClick={() => setParts(parts.includes(p.id) ? parts.filter((x) => x !== p.id) : [...parts, p.id])} aria-pressed={parts.includes(p.id)} className={clsx("focus-ring rounded-xl border px-3 py-2 text-left text-sm", parts.includes(p.id) ? "border-cool-400 bg-cool-500/15 text-white" : "border-white/10 text-slate-300")}>
-              {p.label} <span className="text-slate-500">${p.price}</span>
+            <button key={p.id} onClick={() => setParts(parts.includes(p.id) ? parts.filter((x) => x !== p.id) : [...parts, p.id])} aria-pressed={parts.includes(p.id)} className={clsx("focus-ring rounded-xl border px-3 py-2 text-left text-sm", parts.includes(p.id) ? "border-brand-500 bg-brand-50 text-fg" : "border-line text-fg-2")}>
+              {p.label} <span className="text-subtle">${p.price}</span>
             </button>
           ))}
         </div>
       </div>
       <div>
-        <div className="mb-2 text-sm font-semibold text-white">2. Put the repair procedure in a safe order</div>
+        <div className="mb-2 text-sm font-semibold text-fg">2. Put the repair procedure in a safe order</div>
         <OrderInput items={t.steps.map((s) => ({ id: s, text: s }))} order={steps} setOrder={setSteps} locked={false} />
       </div>
       <Button size="lg" disabled={busy} onClick={next}>

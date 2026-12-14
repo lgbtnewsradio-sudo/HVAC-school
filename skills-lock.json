@@ -1,17 +1,24 @@
 {
-  "version": 1,
   "skills": {
+    "hallmark": {
+      "commit": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+      "computedHash": "e5d4ee5cf0af2dcc81a23ef49b587fbfd71236ff9f9df9da12d3bf347e26e572",
+      "skillPath": "skills/hallmark/SKILL.md",
+      "source": "Nutlope/hallmark",
+      "sourceType": "github"
+    },
     "supabase": {
-      "source": "supabase/agent-skills",
-      "sourceType": "github",
+      "computedHash": "2fbff32fd63b7d31585cacf0ed43e5bf8d05dd20d6c0c751d256cb967a00eec1",
       "skillPath": "skills/supabase/SKILL.md",
-      "computedHash": "211141fd078b4b3645803868528d54221bc7755d24d5c8af45a366785c151dba"
+      "source": "supabase/agent-skills",
+      "sourceType": "github"
     },
     "supabase-postgres-best-practices": {
-      "source": "supabase/agent-skills",
-      "sourceType": "github",
+      "computedHash": "3eb972c2d7c818e544e35cc33ea8d7147d4d78ae08142ef40037b0fbac7a2505",
       "skillPath": "skills/supabase-postgres-best-practices/SKILL.md",
-      "computedHash": "e14e276241805c97dbcfe40dcbea1a3035269cc7293cac4b1832dda41a835e60"
+      "source": "supabase/agent-skills",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }

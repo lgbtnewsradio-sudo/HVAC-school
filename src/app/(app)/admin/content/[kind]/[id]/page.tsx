@@ -47,13 +47,13 @@ export default async function EditContent({ params }: { params: Promise<{ kind: 
   if (!data) notFound();
   return (
     <div>
-      <Link href="/admin/content" className="text-sm text-slate-400 hover:text-white">← All content</Link>
+      <Link href="/admin/content" className="text-sm text-muted hover:text-fg">← All content</Link>
       <SectionTitle eyebrow={`Edit ${kind}`} title={id === "new" ? `New ${kind}` : id} className="mt-2">
         {ov ? `Override last updated ${ov.updatedAt.toLocaleString()}.` : base ? "Editing creates an override of the bundled version." : "Fill in the template and save."}
         {kind === "lesson" && id !== "new" && (
           <>
             {" "}
-            <Link href={`/learn/${id}`} className="text-cool-300 underline">Preview as a learner</Link>
+            <Link href={`/learn/${id}`} className="text-brand-700 underline">Preview as a learner</Link>
           </>
         )}
       </SectionTitle>

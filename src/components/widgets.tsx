@@ -8,30 +8,30 @@ import { satTemp, REFRIGERANTS, type Refrigerant } from "@/engine/pt";
 import { COMPONENTS } from "@/content/components";
 import { buttonClass } from "./ui";
 
-const box = "rounded-2xl border border-white/10 bg-ink-900/70 p-4";
-const label = "text-xs font-bold uppercase tracking-wider text-slate-400";
-const big = "font-display text-3xl font-bold text-white";
+const box = "rounded-2xl border border-line screen p-4";
+const label = "text-xs font-bold uppercase tracking-wider text-muted";
+const big = "font-display text-3xl font-bold text-fg";
 
 function Slider({ name, value, min, max, step = 1, onChange, unit }: { name: string; value: number; min: number; max: number; step?: number; onChange: (v: number) => void; unit?: string }) {
   return (
     <label className="block">
       <div className="mb-1 flex justify-between text-sm">
-        <span className="text-slate-300">{name}</span>
-        <span className="font-mono font-bold text-white">
+        <span className="text-fg-2">{name}</span>
+        <span className="font-mono font-bold text-fg">
           {value}
           {unit ? ` ${unit}` : ""}
         </span>
       </div>
-      <input type="range" min={min} max={max} step={step} value={value} onChange={(e) => onChange(Number(e.target.value))} className="w-full accent-sky-400" aria-label={name} />
+      <input type="range" min={min} max={max} step={step} value={value} onChange={(e) => onChange(Number(e.target.value))} className="w-full accent-brand-600" aria-label={name} />
     </label>
   );
 }
 
 function Seg<T extends string>({ value, options, onChange, ariaLabel }: { value: T; options: { v: T; l: string }[]; onChange: (v: T) => void; ariaLabel: string }) {
   return (
-    <div className="flex flex-wrap gap-1 rounded-xl bg-white/5 p-1" role="radiogroup" aria-label={ariaLabel}>
+    <div className="flex flex-wrap gap-1 rounded-xl bg-surface-2 p-1" role="radiogroup" aria-label={ariaLabel}>
       {options.map((o) => (
-        <button key={o.v} type="button" role="radio" aria-checked={value === o.v} onClick={() => onChange(o.v)} className={clsx("focus-ring flex-1 rounded-lg px-3 py-2 text-sm font-semibold", value === o.v ? "bg-cool-500 text-ink-950" : "text-slate-300 hover:text-white")}>
+        <button key={o.v} type="button" role="radio" aria-checked={value === o.v} onClick={() => onChange(o.v)} className={clsx("focus-ring flex-1 rounded-lg px-3 py-2 text-sm font-semibold", value === o.v ? "bg-brand-600 text-white" : "text-fg-2 hover:text-fg")}>
           {o.l}
         </button>
       ))}
@@ -67,12 +67,12 @@ function CycleExplorer() {
       <div className={box} aria-live="polite">
         {info ? (
           <>
-            <div className="font-semibold text-white">{info.title}</div>
-            <div className="mt-1 text-sm font-medium text-cool-300">{info.state}</div>
-            <p className="mt-2 text-sm text-slate-300">{info.text}</p>
+            <div className="font-semibold text-fg">{info.title}</div>
+            <div className="mt-1 text-sm font-medium text-brand-700">{info.state}</div>
+            <p className="mt-2 text-sm text-fg-2">{info.text}</p>
           </>
         ) : (
-          <p className="text-sm text-slate-400">Tap a component in the diagram (or a button) to see what happens there.</p>
+          <p className="text-sm text-muted">Tap a component in the diagram (or a button) to see what happens there.</p>
         )}
       </div>
     </div>
@@ -108,8 +108,8 @@ function PtCalculator() {
           <Slider name="Suction pressure" unit="psig" value={suction} min={ref === "R-22" ? 30 : 60} max={ref === "R-22" ? 100 : 180} onChange={setSuction} />
           <Slider name="Suction line temp" unit="°F" value={sLine} min={20} max={80} onChange={setSLine} />
           <div className="flex items-end justify-between">
-            <div className="text-sm text-slate-400">Saturation {evap} °F</div>
-            <div className={clsx(big, "text-cool-300")}>SH {sh} °F</div>
+            <div className="text-sm text-muted">Saturation {evap} °F</div>
+            <div className={clsx(big, "text-brand-700")}>SH {sh} °F</div>
           </div>
         </div>
         <div className={clsx(box, "space-y-3")}>
@@ -117,12 +117,12 @@ function PtCalculator() {
           <Slider name="Liquid line pressure" unit="psig" value={liquid} min={ref === "R-22" ? 150 : 250} max={ref === "R-22" ? 300 : 480} onChange={setLiquid} />
           <Slider name="Liquid line temp" unit="°F" value={lLine} min={70} max={130} onChange={setLLine} />
           <div className="flex items-end justify-between">
-            <div className="text-sm text-slate-400">Saturation {cond} °F</div>
-            <div className={clsx(big, "text-heat-400")}>SC {sc} °F</div>
+            <div className="text-sm text-muted">Saturation {cond} °F</div>
+            <div className={clsx(big, "text-heat-700")}>SC {sc} °F</div>
           </div>
         </div>
       </div>
-      <p className="text-xs text-slate-500">Approximate training PT values. Always use the refrigerant manufacturer&apos;s PT chart and the equipment manufacturer&apos;s charging targets.</p>
+      <p className="text-xs text-subtle">Approximate training PT values. Always use the refrigerant manufacturer&apos;s PT chart and the equipment manufacturer&apos;s charging targets.</p>
     </div>
   );
 }
@@ -142,13 +142,13 @@ function OhmsLaw() {
       <div className={clsx(box, "grid grid-cols-2 gap-3")}>
         <div>
           <div className={label}>Current I = V ÷ R</div>
-          <div className={clsx(big, "text-volt-400")}>{i} A</div>
+          <div className={clsx(big, "text-volt-700")}>{i} A</div>
         </div>
         <div>
           <div className={label}>Power P = V × I</div>
           <div className={big}>{p.toLocaleString()} W</div>
         </div>
-        <div className="col-span-2 text-sm text-slate-400">≈ {Math.round(p * 3.412).toLocaleString()} BTU/h if this were a resistive heat strip.</div>
+        <div className="col-span-2 text-sm text-muted">≈ {Math.round(p * 3.412).toLocaleString()} BTU/h if this were a resistive heat strip.</div>
       </div>
     </div>
   );
@@ -162,7 +162,7 @@ function TonnageCalc() {
       <Slider name="System size" unit="tons" value={tons} min={1} max={5} step={0.5} onChange={setTons} />
       <div className="flex flex-wrap items-baseline gap-x-6 gap-y-2">
         <div className={big}>{(tons * 12000).toLocaleString()} BTU/h</div>
-        <div className="text-slate-400">≈ {Math.round(tons * 400).toLocaleString()} CFM at a 400 CFM/ton starting point</div>
+        <div className="text-muted">≈ {Math.round(tons * 400).toLocaleString()} CFM at a 400 CFM/ton starting point</div>
       </div>
     </div>
   );
@@ -187,15 +187,15 @@ function AirflowCalc() {
       <div className={clsx(box, "space-y-3")}>
         <div>
           <div className={label}>Area</div>
-          <div className="text-xl font-bold text-white">{area.toFixed(2)} ft²</div>
+          <div className="text-xl font-bold text-fg">{area.toFixed(2)} ft²</div>
         </div>
         <div>
           <div className={label}>Airflow = FPM × ft²</div>
-          <div className={clsx(big, "text-ok-400")}>{cfm.toLocaleString()} CFM</div>
+          <div className={clsx(big, "text-ok-700")}>{cfm.toLocaleString()} CFM</div>
         </div>
         <div>
           <div className={label}>Sensible heat = 1.08 × CFM × ΔT</div>
-          <div className="text-xl font-bold text-white">{Math.round(1.08 * cfm * dt).toLocaleString()} BTU/h</div>
+          <div className="text-xl font-bold text-fg">{Math.round(1.08 * cfm * dt).toLocaleString()} BTU/h</div>
         </div>
       </div>
     </div>
@@ -231,15 +231,15 @@ function ThermostatSim() {
         <div className="space-y-3">
           <Slider name="Setpoint" unit="°F" value={set} min={60} max={85} onChange={setSet} />
           <Slider name="Room temperature" unit="°F" value={room} min={55} max={90} onChange={setRoom} />
-          <div className="text-sm text-slate-300">
-            Status: <span className="font-semibold text-white">{cooling ? "Calling for cooling" : heating ? (on.has("W2") ? "Calling for heat + aux" : "Calling for heat") : "Satisfied"}</span>
+          <div className="text-sm text-fg-2">
+            Status: <span className="font-semibold text-fg">{cooling ? "Calling for cooling" : heating ? (on.has("W2") ? "Calling for heat + aux" : "Calling for heat") : "Satisfied"}</span>
           </div>
         </div>
         <div className="grid grid-cols-3 gap-2 sm:grid-cols-3">
           {terms.map((t) => (
-            <div key={t} className={clsx("rounded-xl border p-2 text-center transition", on.has(t) ? "border-volt-400 bg-volt-400/15" : "border-white/10 opacity-60")}>
-              <div className={clsx("text-lg font-extrabold", on.has(t) ? "text-volt-400" : "text-slate-400")}>{t}</div>
-              <div className="text-[11px] text-slate-400">{meaning[t]}</div>
+            <div key={t} className={clsx("rounded-xl border p-2 text-center transition", on.has(t) ? "border-volt-400 bg-volt-50" : "border-line opacity-60")}>
+              <div className={clsx("text-lg font-extrabold", on.has(t) ? "text-volt-700" : "text-muted")}>{t}</div>
+              <div className="text-[11px] text-muted">{meaning[t]}</div>
               <div className="text-[11px] font-semibold">{t === "R" || t === "C" ? "supply" : on.has(t) ? "24 V ON" : "off"}</div>
             </div>
           ))}
@@ -269,15 +269,15 @@ function ComponentExplorer() {
       <div className="relative">
         <SplitSystem />
         {HOTSPOTS.map((h, i) => (
-          <button key={h.id} type="button" onClick={() => setSel(h.id)} style={{ left: `${h.x}%`, top: `${h.y}%` }} className={clsx("focus-ring absolute grid h-7 w-7 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-2 text-xs font-bold shadow-lg transition", sel === h.id ? "border-white bg-cool-400 text-ink-950" : "animate-pulse border-cool-300 bg-ink-900/90 text-cool-200")} aria-label={COMPONENTS.find((x) => x.id === h.id)!.name}>
+          <button key={h.id} type="button" onClick={() => setSel(h.id)} style={{ left: `${h.x}%`, top: `${h.y}%` }} className={clsx("focus-ring absolute grid h-7 w-7 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-2 text-xs font-bold shadow-lg transition", sel === h.id ? "border-fg bg-brand-500 text-white" : "animate-pulse border-brand-500 screen text-brand-700")} aria-label={COMPONENTS.find((x) => x.id === h.id)!.name}>
             {i + 1}
           </button>
         ))}
       </div>
       <div className={box} aria-live="polite">
-        <div className="font-semibold text-white">{c.name}</div>
-        <div className="mt-1 text-sm text-slate-300">{c.purpose}.</div>
-        <div className="mt-1 text-xs text-slate-500">Location: {c.where}</div>
+        <div className="font-semibold text-fg">{c.name}</div>
+        <div className="mt-1 text-sm text-fg-2">{c.purpose}.</div>
+        <div className="mt-1 text-xs text-subtle">Location: {c.where}</div>
       </div>
     </div>
   );
@@ -309,7 +309,7 @@ function MultimeterTrainer() {
     <div className="space-y-3">
       <div className={box}>
         <div className={label}>Task {i + 1} of {METER_TASKS.length}</div>
-        <div className="mt-1 font-semibold text-white">{t.task}</div>
+        <div className="mt-1 font-semibold text-fg">{t.task}</div>
       </div>
       <div className="grid gap-3 md:grid-cols-3">
         <div>
@@ -322,7 +322,7 @@ function MultimeterTrainer() {
         </div>
         <label className="block">
           <div className={clsx(label, "mb-1")}>Leads / clamp</div>
-          <select value={leads} onChange={(e) => setLeads(e.target.value)} className="focus-ring h-11 w-full rounded-xl border border-white/10 bg-ink-800 px-3 text-sm text-white">
+          <select value={leads} onChange={(e) => setLeads(e.target.value)} className="focus-ring h-11 w-full rounded-xl border border-line bg-surface px-3 text-sm text-fg">
             <option value="">Choose…</option>
             {leadsOpts.map((l) => (
               <option key={l}>{l}</option>
@@ -336,7 +336,7 @@ function MultimeterTrainer() {
           <button type="button" onClick={() => { setI(i + 1); setMsg(null); setLeads(""); }} className={buttonClass("secondary", "md")}>Next task</button>
         )}
       </div>
-      {msg && <div className={clsx("rounded-xl border p-3 text-sm", msg.ok ? "border-ok-400/40 bg-ok-500/10 text-green-100" : "border-bad-400/40 bg-bad-500/10 text-red-100")} role="status">{msg.text}</div>}
+      {msg && <div className={clsx("rounded-xl border p-3 text-sm", msg.ok ? "border-ok-200 bg-ok-50 text-ok-800" : "border-bad-200 bg-bad-50 text-bad-800")} role="status">{msg.text}</div>}
     </div>
   );
 }
@@ -353,24 +353,24 @@ function SeriesParallelWidget() {
       <div className={clsx(box, "space-y-2")}>
         <div className={label}>Series (safeties)</div>
         {names.map((n, i) => (
-          <label key={n} className="flex items-center justify-between rounded-lg bg-white/5 px-3 py-2 text-sm">
+          <label key={n} className="flex items-center justify-between rounded-lg bg-surface-2 px-3 py-2 text-sm">
             {n}
-            <input type="checkbox" checked={s[i]} onChange={() => setS(s.map((x, j) => (j === i ? !x : x)))} className="h-5 w-5 accent-sky-400" />
+            <input type="checkbox" checked={s[i]} onChange={() => setS(s.map((x, j) => (j === i ? !x : x)))} className="h-5 w-5 accent-brand-600" />
           </label>
         ))}
-        <div className={clsx("rounded-lg p-3 text-center font-bold", seriesOn ? "bg-ok-500/15 text-ok-400" : "bg-bad-500/15 text-bad-400")}>Contactor coil: {seriesOn ? "ENERGIZED" : "OFF"}</div>
+        <div className={clsx("rounded-lg p-3 text-center font-bold", seriesOn ? "bg-ok-50 text-ok-700" : "bg-bad-50 text-bad-700")}>Contactor coil: {seriesOn ? "ENERGIZED" : "OFF"}</div>
       </div>
       <div className={clsx(box, "space-y-2")}>
         <div className={label}>Parallel (loads)</div>
         {loads.map((n, i) => (
-          <label key={n} className="flex items-center justify-between rounded-lg bg-white/5 px-3 py-2 text-sm">
+          <label key={n} className="flex items-center justify-between rounded-lg bg-surface-2 px-3 py-2 text-sm">
             <span>
-              {n} branch: <b className={p[i] ? "text-ok-400" : "text-bad-400"}>{p[i] ? "running" : "open"}</b>
+              {n} branch: <b className={p[i] ? "text-ok-700" : "text-bad-700"}>{p[i] ? "running" : "open"}</b>
             </span>
-            <input type="checkbox" checked={p[i]} onChange={() => setP(p.map((x, j) => (j === i ? !x : x)))} className="h-5 w-5 accent-sky-400" />
+            <input type="checkbox" checked={p[i]} onChange={() => setP(p.map((x, j) => (j === i ? !x : x)))} className="h-5 w-5 accent-brand-600" />
           </label>
         ))}
-        <div className="text-sm text-slate-400">Opening one branch stops only that load. Every branch still gets full voltage.</div>
+        <div className="text-sm text-muted">Opening one branch stops only that load. Every branch still gets full voltage.</div>
       </div>
     </div>
   );
@@ -404,20 +404,20 @@ function StaticExplorer() {
       <div className="grid gap-3 sm:grid-cols-3">
         <div className={box}>
           <div className={label}>TESP</div>
-          <div className={clsx(big, tesp > 0.7 ? "text-bad-400" : tesp > 0.55 ? "text-volt-400" : "text-ok-400")}>{tesp.toFixed(2)}″</div>
-          <div className="text-xs text-slate-500">rated 0.50 in. w.c.</div>
+          <div className={clsx(big, tesp > 0.7 ? "text-bad-700" : tesp > 0.55 ? "text-volt-700" : "text-ok-700")}>{tesp.toFixed(2)}″</div>
+          <div className="text-xs text-subtle">rated 0.50 in. w.c.</div>
         </div>
         <div className={box}>
           <div className={label}>Airflow (3-ton)</div>
           <div className={big}>{cfm} CFM</div>
-          <div className="text-xs text-slate-500">{perTon} CFM/ton</div>
+          <div className="text-xs text-subtle">{perTon} CFM/ton</div>
         </div>
         <div className={box}>
           <div className={label}>Risk</div>
-          <div className="mt-1 text-sm text-slate-200">{perTon < 330 ? "High: coil may freeze in cooling, furnace may trip its limit." : perTon < 370 ? "Elevated: reduced capacity and comfort." : "Healthy airflow."}</div>
+          <div className="mt-1 text-sm text-fg">{perTon < 330 ? "High: coil may freeze in cooling, furnace may trip its limit." : perTon < 370 ? "Elevated: reduced capacity and comfort." : "Healthy airflow."}</div>
         </div>
       </div>
-      <p className="text-xs text-slate-500">Simplified PSC blower model for learning. Real airflow comes from the manufacturer&apos;s blower table at measured static pressure.</p>
+      <p className="text-xs text-subtle">Simplified PSC blower model for learning. Real airflow comes from the manufacturer&apos;s blower table at measured static pressure.</p>
     </div>
   );
 }
@@ -444,7 +444,7 @@ function FurnaceSequence() {
         {SEQ.map((s, i) => {
           const state = i < step && !(f.stop >= 0 && i >= f.stop) ? "done" : f.stop === i && step > i ? "fail" : i === step && !stopped ? "now" : "todo";
           return (
-            <li key={s} className={clsx("flex items-center gap-3 rounded-xl border px-3 py-2 text-sm transition", state === "done" && "border-ok-400/40 bg-ok-500/10 text-green-100", state === "fail" && "border-bad-400/50 bg-bad-500/15 text-red-100", state === "now" && "border-cool-400 bg-cool-500/10 text-white", state === "todo" && "border-white/10 text-slate-400")}>
+            <li key={s} className={clsx("flex items-center gap-3 rounded-xl border px-3 py-2 text-sm transition", state === "done" && "border-ok-200 bg-ok-50 text-ok-800", state === "fail" && "border-bad-200 bg-bad-50 text-bad-800", state === "now" && "border-brand-500 bg-brand-50 text-fg", state === "todo" && "border-line text-muted")}>
               <span className="font-mono text-xs">{i + 1}</span> {s} {state === "fail" && "✗"}
             </li>
           );
@@ -454,7 +454,7 @@ function FurnaceSequence() {
         <button type="button" disabled={done || stopped} onClick={() => setStep(step + 1)} className={buttonClass("primary", "md")}>Next step</button>
         <button type="button" onClick={() => setStep(0)} className={buttonClass("ghost", "md")}><RotateCcw size={16} /> Reset</button>
       </div>
-      {(stopped || done) && <div className={clsx("rounded-xl border p-3 text-sm", stopped ? "border-bad-400/40 bg-bad-500/10 text-red-100" : "border-ok-400/40 bg-ok-500/10 text-green-100")}>{f.msg}</div>}
+      {(stopped || done) && <div className={clsx("rounded-xl border p-3 text-sm", stopped ? "border-bad-200 bg-bad-50 text-bad-800" : "border-ok-200 bg-ok-50 text-ok-800")}>{f.msg}</div>}
     </div>
   );
 }
@@ -507,7 +507,7 @@ function EvacuationSim() {
         <div className={box}>
           <div className={label}>Micron gauge</div>
           <div className={clsx(big, "font-mono")}>{micron >= 25400 ? `${Math.round(micron / 25400)} inHg*` : micron.toLocaleString()}</div>
-          <div className="text-xs text-slate-500">microns {phase === "isolated" ? "· pump isolated" : ""}</div>
+          <div className="text-xs text-subtle">microns {phase === "isolated" ? "· pump isolated" : ""}</div>
         </div>
         <div className={clsx(box, "sm:col-span-2")}>
           <svg viewBox="0 0 200 60" className="h-20 w-full" aria-label="Decay curve after isolation">
@@ -522,7 +522,7 @@ function EvacuationSim() {
       </div>
       {isoPts.length >= 15 && (
         <div className={clsx(box, "space-y-2")}>
-          <div className="text-sm font-semibold text-white">What does the decay curve tell you?</div>
+          <div className="text-sm font-semibold text-fg">What does the decay curve tell you?</div>
           <div className="flex flex-wrap gap-2">
             {(["tight", "moisture", "leak"] as const).map((k) => (
               <button key={k} type="button" onClick={() => setGuess(k)} className={buttonClass(guess === k ? (k === kind ? "success" : "danger") : "secondary", "sm")}>
@@ -531,17 +531,17 @@ function EvacuationSim() {
             ))}
           </div>
           {guess && (
-            <div className="text-sm text-slate-300">
+            <div className="text-sm text-fg-2">
               {guess === kind ? "Correct! " : "Not quite. "}
               {kind === "tight" ? "A small rise that levels off below the limit means a tight, dry system." : kind === "moisture" ? "It rose and leveled off high: moisture is still boiling off. Keep evacuating (heat and larger hoses help)." : "A steady climb that never levels off is a leak. Find it before charging."}{" "}
-              <button type="button" className="font-semibold text-cool-300 underline" onClick={() => { setKind((["tight", "moisture", "leak"] as const)[Math.floor(Math.random() * 3)]); setPts([]); setGuess(null); setPhase("idle"); }}>
+              <button type="button" className="font-semibold text-brand-700 underline" onClick={() => { setKind((["tight", "moisture", "leak"] as const)[Math.floor(Math.random() * 3)]); setPts([]); setGuess(null); setPhase("idle"); }}>
                 Try another system
               </button>
             </div>
           )}
         </div>
       )}
-      <p className="text-xs text-slate-500">*Above ~25,000 microns the gauge reading is shown in inches of mercury of vacuum for reference. Follow the manufacturer&apos;s evacuation target.</p>
+      <p className="text-xs text-subtle">*Above ~25,000 microns the gauge reading is shown in inches of mercury of vacuum for reference. Follow the manufacturer&apos;s evacuation target.</p>
       <span className="sr-only">{t}</span>
     </div>
   );
@@ -549,13 +549,13 @@ function EvacuationSim() {
 
 function SimLink({ id }: { id: string }) {
   return (
-    <Link href={`/simulator/${id}`} className="focus-ring flex items-center gap-4 rounded-2xl border border-heat-400/30 bg-heat-500/10 p-4 hover:bg-heat-500/15">
-      <span className="grid h-12 w-12 place-items-center rounded-xl bg-heat-500 text-ink-950">
+    <Link href={`/simulator/${id}`} className="focus-ring flex items-center gap-4 rounded-2xl border border-heat-200 bg-heat-50 p-4 hover:bg-heat-50">
+      <span className="grid h-12 w-12 place-items-center rounded-xl bg-heat-500 text-white">
         <Stethoscope />
       </span>
       <span>
-        <span className="block font-semibold text-white">Open this call in the Field Simulator</span>
-        <span className="text-sm text-orange-100/80">Investigate, measure, diagnose and repair — scored on your process.</span>
+        <span className="block font-semibold text-fg">Open this call in the Field Simulator</span>
+        <span className="text-sm text-heat-800">Investigate, measure, diagnose and repair — scored on your process.</span>
       </span>
     </Link>
   );
@@ -580,7 +580,7 @@ export const WIDGET_KEYS = Object.keys(WIDGETS);
 export function Widget({ name }: { name: string }) {
   if (name.startsWith("sim-link:")) return <SimLink id={name.slice(9)} />;
   const W = WIDGETS[name];
-  return W ? <>{W()}</> : <div className="text-sm text-slate-500">Interactive widget unavailable.</div>;
+  return W ? <>{W()}</> : <div className="text-sm text-subtle">Interactive widget unavailable.</div>;
 }
 
 export { CycleExplorer };

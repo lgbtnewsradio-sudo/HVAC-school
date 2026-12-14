@@ -65,8 +65,8 @@ export function ExamRunner({ examKey, title, intro, count, minutes, passMark, di
     return (
       <div className="mx-auto max-w-3xl space-y-4">
         <Card className="text-center">
-          <div className={clsx("font-display text-5xl font-bold", res.passed ? "text-ok-400" : "text-bad-400")}>{res.pct}%</div>
-          <div className="mt-1 text-white">
+          <div className={clsx("font-display text-5xl font-bold", res.passed ? "text-ok-700" : "text-bad-700")}>{res.pct}%</div>
+          <div className="mt-1 text-fg">
             {res.score}/{res.total} correct · {res.passed ? "Passed" : res.overtime ? "Time expired" : `Pass mark ${res.passMark}%`}
           </div>
           <div className="mt-3 flex flex-wrap justify-center gap-2">
@@ -77,16 +77,16 @@ export function ExamRunner({ examKey, title, intro, count, minutes, passMark, di
               </LinkButton>
             ))}
           </div>
-          {disclaimer && <p className="mt-4 text-xs text-slate-500">{disclaimer}</p>}
+          {disclaimer && <p className="mt-4 text-xs text-subtle">{disclaimer}</p>}
         </Card>
         {res.results.map((r, k) => (
-          <div key={r.id} className={clsx("rounded-xl border p-4", r.correct ? "border-ok-400/30 bg-ok-500/[0.06]" : "border-bad-400/30 bg-bad-500/[0.06]")}>
-            <div className="flex gap-2 font-semibold text-white">
-              {r.correct ? <CheckCircle2 className="shrink-0 text-ok-400" size={18} /> : <XCircle className="shrink-0 text-bad-400" size={18} />}
+          <div key={r.id} className={clsx("rounded-xl border p-4", r.correct ? "border-ok-200 bg-ok-50" : "border-bad-200 bg-bad-50")}>
+            <div className="flex gap-2 font-semibold text-fg">
+              {r.correct ? <CheckCircle2 className="shrink-0 text-ok-700" size={18} /> : <XCircle className="shrink-0 text-bad-700" size={18} />}
               {k + 1}. {r.prompt}
             </div>
-            {!r.correct && <div className="mt-1 text-sm text-slate-200">Answer: {r.correctAnswer}</div>}
-            <div className="mt-1 text-sm text-slate-400">{r.explanation}</div>
+            {!r.correct && <div className="mt-1 text-sm text-fg">Answer: {r.correctAnswer}</div>}
+            <div className="mt-1 text-sm text-muted">{r.explanation}</div>
           </div>
         ))}
         <div className="flex gap-3">
@@ -99,8 +99,8 @@ export function ExamRunner({ examKey, title, intro, count, minutes, passMark, di
   if (!exam)
     return (
       <Card className="mx-auto max-w-2xl space-y-4">
-        <h1 className="font-display text-2xl font-bold text-white">{title}</h1>
-        <p className="text-slate-300">{intro}</p>
+        <h1 className="font-display text-2xl font-bold text-fg">{title}</h1>
+        <p className="text-fg-2">{intro}</p>
         <div className="flex flex-wrap gap-2">
           <Pill>{count} questions</Pill>
           <Pill>
@@ -129,17 +129,17 @@ export function ExamRunner({ examKey, title, intro, count, minutes, passMark, di
         </Pill>
       </div>
       <Card className="space-y-4">
-        <div className="text-sm text-slate-400">
+        <div className="text-sm text-muted">
           Question {i + 1} of {exam.questions.length}
         </div>
-        <h2 className="font-display text-xl font-semibold text-white">{q.prompt}</h2>
+        <h2 className="font-display text-xl font-semibold text-fg">{q.prompt}</h2>
         {(q.type === "single" || q.type === "multi") && (
           <div className="grid gap-2">
-            {q.type === "multi" && <div className="text-sm text-slate-400">Select all that apply.</div>}
+            {q.type === "multi" && <div className="text-sm text-muted">Select all that apply.</div>}
             {q.options.map((o) => {
               const on = q.type === "multi" ? ((cur as string[]) ?? []).includes(o.id) : cur === o.id;
               return (
-                <button key={o.id} onClick={() => (q.type === "multi" ? set(on ? ((cur as string[]) ?? []).filter((x) => x !== o.id) : [...((cur as string[]) ?? []), o.id]) : set(o.id))} aria-pressed={on} className={clsx("focus-ring rounded-xl border-2 px-4 py-3 text-left", on ? "border-cool-400 bg-cool-500/15 text-white" : "border-white/10 text-slate-200")}>
+                <button key={o.id} onClick={() => (q.type === "multi" ? set(on ? ((cur as string[]) ?? []).filter((x) => x !== o.id) : [...((cur as string[]) ?? []), o.id]) : set(o.id))} aria-pressed={on} className={clsx("focus-ring rounded-xl border-2 px-4 py-3 text-left", on ? "border-brand-500 bg-brand-50 text-fg" : "border-line text-fg")}>
                   {o.text}
                 </button>
               );
@@ -149,7 +149,7 @@ export function ExamRunner({ examKey, title, intro, count, minutes, passMark, di
         {q.type === "truefalse" && (
           <div className="grid grid-cols-2 gap-3">
             {[true, false].map((v) => (
-              <button key={String(v)} onClick={() => set(v)} aria-pressed={cur === v} className={clsx("focus-ring h-14 rounded-xl border-2 font-bold", cur === v ? "border-cool-400 bg-cool-500/15 text-white" : "border-white/10 text-slate-300")}>
+              <button key={String(v)} onClick={() => set(v)} aria-pressed={cur === v} className={clsx("focus-ring h-14 rounded-xl border-2 font-bold", cur === v ? "border-brand-500 bg-brand-50 text-fg" : "border-line text-fg-2")}>
                 {v ? "True" : "False"}
               </button>
             ))}
@@ -157,8 +157,8 @@ export function ExamRunner({ examKey, title, intro, count, minutes, passMark, di
         )}
         {q.type === "numeric" && (
           <label className="flex max-w-xs items-center gap-2">
-            <input type="number" inputMode="decimal" value={cur === undefined ? "" : String(cur)} onChange={(e) => set(e.target.value === "" ? (undefined as never) : Number(e.target.value))} className="focus-ring h-12 w-full rounded-xl border border-white/10 bg-ink-800 px-3 text-lg font-bold text-white" aria-label="Your answer" />
-            {q.unit && <span className="text-slate-400">{q.unit}</span>}
+            <input type="number" inputMode="decimal" value={cur === undefined ? "" : String(cur)} onChange={(e) => set(e.target.value === "" ? (undefined as never) : Number(e.target.value))} className="focus-ring h-12 w-full rounded-xl border border-line bg-surface px-3 text-lg font-bold text-fg" aria-label="Your answer" />
+            {q.unit && <span className="text-muted">{q.unit}</span>}
           </label>
         )}
         {q.type === "order" && <OrderInput items={q.items} order={(cur as string[]) ?? q.items.map((x) => x.id)} setOrder={(o) => set(o)} locked={false} />}
@@ -167,13 +167,13 @@ export function ExamRunner({ examKey, title, intro, count, minutes, passMark, di
       <div className="flex flex-wrap gap-2">
         <Button variant="secondary" disabled={i === 0} onClick={() => setI(i - 1)}>Previous</Button>
         {i + 1 < exam.questions.length ? <Button onClick={() => setI(i + 1)}>Next</Button> : <Button variant="success" onClick={submit} disabled={busy}>Submit exam</Button>}
-        <span className="ml-auto self-center text-sm text-slate-400">
+        <span className="ml-auto self-center text-sm text-muted">
           {answered}/{exam.questions.length} answered
         </span>
       </div>
       <div className="flex flex-wrap gap-1.5">
         {exam.questions.map((x, k) => (
-          <button key={x.id} onClick={() => setI(k)} className={clsx("h-8 w-8 rounded-lg text-xs font-bold", k === i ? "bg-cool-500 text-ink-950" : resp[x.id] !== undefined ? "bg-white/15 text-white" : "bg-white/5 text-slate-500")} aria-label={`Go to question ${k + 1}`}>
+          <button key={x.id} onClick={() => setI(k)} className={clsx("h-8 w-8 rounded-lg text-xs font-bold", k === i ? "bg-brand-600 text-white" : resp[x.id] !== undefined ? "bg-surface-3 text-fg" : "bg-surface-2 text-subtle")} aria-label={`Go to question ${k + 1}`}>
             {k + 1}
           </button>
         ))}

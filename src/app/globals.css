@@ -1,10 +1,36 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-display), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-heading), var(--font-body), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
 
+  /* Light surfaces and ink */
+  --color-canvas: #f3f6fa;
+  --color-surface: #ffffff;
+  --color-surface-2: #f0f4f9;
+  --color-surface-3: #e3eaf3;
+  --color-line: #dbe3ee;
+  --color-line-strong: #c3cfdf;
+  --color-fg: #0b1d36;
+  --color-fg-2: #2f3f57;
+  --color-muted: #4f5f77;
+  --color-subtle: #64738a;
+
+  /* Brand navy (header, hero, footer) and action blue */
+  --color-navy-950: #071a33;
+  --color-navy-900: #0b2545;
+  --color-navy-800: #12335e;
+  --color-navy-700: #1b4478;
+  --color-brand-50: #ebf3fe;
+  --color-brand-100: #d6e6fd;
+  --color-brand-200: #b4d1fb;
+  --color-brand-500: #2f80ed;
+  --color-brand-600: #1a6fe6;
+  --color-brand-700: #1258c4;
+  --color-brand-800: #0e468f;
+
+  /* Legacy dark scale, used inside .screen panels and diagrams */
   --color-ink-950: #050b18;
   --color-ink-900: #0a1428;
   --color-ink-850: #0e1a33;
@@ -20,9 +46,27 @@
   --color-heat-500: #f97316;
   --color-volt-400: #facc15;
   --color-ok-400: #4ade80;
-  --color-ok-500: #22c55e;
+  --color-ok-500: #16a34a;
   --color-bad-400: #f87171;
-  --color-bad-500: #ef4444;
+  --color-bad-500: #dc2626;
+
+  /* Status colours for text and tints on light surfaces */
+  --color-ok-50: #ecfdf3;
+  --color-ok-200: #a7e3bd;
+  --color-ok-700: #15803d;
+  --color-ok-800: #14532d;
+  --color-bad-50: #fef2f2;
+  --color-bad-200: #f5c2c2;
+  --color-bad-700: #b91c1c;
+  --color-bad-800: #7f1d1d;
+  --color-heat-50: #fff5ed;
+  --color-heat-200: #f9cfae;
+  --color-heat-700: #c2410c;
+  --color-heat-800: #7c2d12;
+  --color-volt-50: #fefbe8;
+  --color-volt-200: #efd97a;
+  --color-volt-700: #8a5a06;
+  --color-volt-800: #713f12;
 
   --animate-flow: flow 1.6s linear infinite;
   --animate-pop: pop 0.35s cubic-bezier(0.2, 1.4, 0.4, 1);
@@ -56,13 +100,14 @@
 }
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 html,
 body {
-  background: var(--color-ink-950);
-  color: #e2e8f0;
+  background: var(--color-canvas);
+  color: var(--color-fg-2);
+  overflow-x: clip;
 }
 
 body {
@@ -70,37 +115,64 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Subtle technical grid behind pages */
-.bg-grid {
-  background-image:
-    linear-gradient(to right, rgb(148 163 184 / 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(148 163 184 / 0.06) 1px, transparent 1px);
-  background-size: 32px 32px;
+h1, h2, h3, h4 {
+  text-wrap: balance;
 }
 
+/* Cards: white, hairline border, soft shadow */
 .glass {
-  background: linear-gradient(180deg, rgb(18 32 61 / 0.85), rgb(14 26 51 / 0.85));
-  border: 1px solid rgb(148 163 184 / 0.12);
-  backdrop-filter: blur(8px);
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  box-shadow: 0 1px 2px rgb(11 29 54 / 0.04), 0 6px 20px -8px rgb(11 29 54 / 0.12);
 }
 
-.text-gradient {
-  background: linear-gradient(90deg, var(--color-cool-300), #a5b4fc 50%, var(--color-heat-400));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+/*
+ * A dark instrument panel inside the light app: diagrams, meters and game boards.
+ * It re-points the semantic tokens so everything inside reads light-on-navy.
+ */
+.screen {
+  --color-fg: #eef3fa;
+  --color-fg-2: #d3dce8;
+  --color-muted: #a3b3c8;
+  --color-subtle: #8c9db4;
+  --color-line: rgb(255 255 255 / 0.12);
+  --color-line-strong: rgb(255 255 255 / 0.24);
+  --color-surface: #12294a;
+  --color-surface-2: rgb(255 255 255 / 0.06);
+  --color-surface-3: rgb(255 255 255 / 0.11);
+  --color-canvas: #0a1d38;
+  --color-brand-50: rgb(56 189 248 / 0.12);
+  --color-brand-100: rgb(56 189 248 / 0.2);
+  --color-brand-200: rgb(56 189 248 / 0.4);
+  --color-brand-700: #7dd3fc;
+  --color-brand-600: #38bdf8;
+  --color-ok-50: rgb(74 222 128 / 0.1);
+  --color-ok-200: rgb(74 222 128 / 0.4);
+  --color-ok-700: #4ade80;
+  --color-ok-800: #bbf7d0;
+  --color-bad-50: rgb(248 113 113 / 0.1);
+  --color-bad-200: rgb(248 113 113 / 0.45);
+  --color-bad-700: #f87171;
+  --color-bad-800: #fecaca;
+  --color-heat-50: rgb(251 146 60 / 0.1);
+  --color-heat-200: rgb(251 146 60 / 0.45);
+  --color-heat-700: #fb923c;
+  --color-heat-800: #fed7aa;
+  --color-volt-50: rgb(250 204 21 / 0.1);
+  --color-volt-200: rgb(250 204 21 / 0.4);
+  --color-volt-700: #facc15;
+  --color-volt-800: #fef08a;
+  background-color: #0a1d38;
+  color: var(--color-fg-2);
+  color-scheme: dark;
 }
 
 .focus-ring {
   outline: none;
 }
-.focus-ring:focus-visible {
-  outline: 2px solid var(--color-cool-400);
-  outline-offset: 2px;
-}
-
+.focus-ring:focus-visible,
 :focus-visible {
-  outline: 2px solid var(--color-cool-400);
+  outline: 2px solid var(--color-brand-500);
   outline-offset: 2px;
 }
 

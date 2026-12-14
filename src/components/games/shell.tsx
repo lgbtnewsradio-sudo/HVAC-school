@@ -47,20 +47,20 @@ export function GameShell({ info, render }: { info: GameInfo; render: (p: Player
   return (
     <div className="mx-auto max-w-4xl space-y-5">
       <div className="flex items-center gap-3">
-        <span className="grid h-12 w-12 place-items-center rounded-2xl bg-cool-500/15 text-cool-300">
+        <span className="grid h-12 w-12 place-items-center rounded-2xl bg-brand-50 text-brand-700">
           <Icon name={info.icon} />
         </span>
         <div className="flex-1">
-          <div className="text-xs font-bold uppercase tracking-wider text-slate-500">Game {info.letter}</div>
-          <h1 className="font-display text-2xl font-bold text-white">{info.title}</h1>
+          <div className="text-xs font-bold uppercase tracking-wider text-subtle">Game {info.letter}</div>
+          <h1 className="font-display text-2xl font-bold text-fg">{info.title}</h1>
         </div>
         {info.timeLimit && <Pill tone="heat">{info.timeLimit}s</Pill>}
       </div>
       {err && <Notice tone="bad">{err}</Notice>}
       {!run && !result && (
         <Card className="space-y-4">
-          <p className="text-lg text-slate-300">{info.description}</p>
-          <p className="text-sm text-slate-500">XP is based on your score. Your first play each day earns full XP; replays earn less. Scores below 40% earn no XP.</p>
+          <p className="text-lg text-fg-2">{info.description}</p>
+          <p className="text-sm text-subtle">XP is based on your score. Your first play each day earns full XP; replays earn less. Scores below 40% earn no XP.</p>
           <Button size="lg" onClick={start} disabled={busy}>
             {busy ? "Loading…" : "Play"}
           </Button>
@@ -70,11 +70,11 @@ export function GameShell({ info, render }: { info: GameInfo; render: (p: Player
       {result && (
         <div className="space-y-4">
           <Card className="text-center">
-            <div className="font-display text-5xl font-bold text-white">
+            <div className="font-display text-5xl font-bold text-fg">
               {result.score}
-              <span className="text-2xl text-slate-500">/{result.max}</span>
+              <span className="text-2xl text-subtle">/{result.max}</span>
             </div>
-            <div className="mt-1 text-slate-400">{result.summary ?? `${Math.round((result.score / Math.max(1, result.max)) * 100)}%`}</div>
+            <div className="mt-1 text-muted">{result.summary ?? `${Math.round((result.score / Math.max(1, result.max)) * 100)}%`}</div>
             <div className="mt-3 flex flex-wrap justify-center gap-2">
               <Pill tone="cool">+{result.xp} XP{result.repeatPlay ? " (replay)" : ""}</Pill>
               {result.badges.map((b) => (
@@ -87,11 +87,11 @@ export function GameShell({ info, render }: { info: GameInfo; render: (p: Player
           </Card>
           <div className="space-y-2">
             {result.feedback.map((f, i) => (
-              <div key={i} className={clsx("flex gap-3 rounded-xl border p-3", f.correct ? "border-ok-400/30 bg-ok-500/[0.07]" : "border-bad-400/30 bg-bad-500/[0.07]")}>
-                {f.correct ? <CheckCircle2 className="mt-0.5 shrink-0 text-ok-400" size={18} /> : <XCircle className="mt-0.5 shrink-0 text-bad-400" size={18} />}
+              <div key={i} className={clsx("flex gap-3 rounded-xl border p-3", f.correct ? "border-ok-200 bg-ok-50" : "border-bad-200 bg-bad-50")}>
+                {f.correct ? <CheckCircle2 className="mt-0.5 shrink-0 text-ok-700" size={18} /> : <XCircle className="mt-0.5 shrink-0 text-bad-700" size={18} />}
                 <div>
-                  <div className="font-semibold text-white">{f.title}</div>
-                  <div className="text-sm text-slate-300">{f.detail}</div>
+                  <div className="font-semibold text-fg">{f.title}</div>
+                  <div className="text-sm text-fg-2">{f.detail}</div>
                 </div>
               </div>
             ))}

@@ -29,11 +29,11 @@ export function ContentEditor({ kind, id, initial, hasOverride, published }: { k
           )}
         </Notice>
       )}
-      <textarea name="json" value={text} onChange={(e) => setText(e.target.value)} spellCheck={false} className="focus-ring h-[60vh] w-full rounded-xl border border-white/10 bg-ink-950 p-4 font-mono text-xs leading-relaxed text-slate-200" aria-label="Content JSON" />
-      {syntaxError && <div className="text-xs text-bad-400">JSON: {syntaxError}</div>}
+      <textarea name="json" value={text} onChange={(e) => setText(e.target.value)} spellCheck={false} className="focus-ring h-[60vh] w-full rounded-xl border border-line bg-canvas p-4 font-mono text-xs leading-relaxed text-fg" aria-label="Content JSON" />
+      {syntaxError && <div className="text-xs text-bad-700">JSON: {syntaxError}</div>}
       <div className="flex flex-wrap items-center gap-3">
-        <label className="flex items-center gap-2 text-sm text-slate-300">
-          <input type="checkbox" name="published" defaultChecked={published || !hasOverride} className="h-4 w-4 accent-sky-400" /> Published (visible to learners)
+        <label className="flex items-center gap-2 text-sm text-fg-2">
+          <input type="checkbox" name="published" defaultChecked={published || !hasOverride} className="h-4 w-4 accent-brand-600" /> Published (visible to learners)
         </label>
         <Button disabled={pending || !!syntaxError}>{pending ? "Validating…" : "Validate & save"}</Button>
         {hasOverride && (
@@ -50,7 +50,7 @@ export function ContentEditor({ kind, id, initial, hasOverride, published }: { k
           </Button>
         )}
       </div>
-      <p className="text-xs text-slate-500">Content is validated against the curriculum schema before saving. Changing a question&apos;s id creates a new question; learners&apos; history stays with the old id.</p>
+      <p className="text-xs text-subtle">Content is validated against the curriculum schema before saving. Changing a question&apos;s id creates a new question; learners&apos; history stays with the old id.</p>
     </form>
   );
 }
