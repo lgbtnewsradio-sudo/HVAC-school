@@ -28,20 +28,20 @@ export function NameThatPartPlayer({ puzzle, submit, busy }: PlayerProps<NtpPuzz
         <PartArt id={r.image} className="mx-auto w-48 md:w-full" />
         <div className="space-y-4">
           <div>
-            <div className="mb-2 text-sm font-semibold text-slate-300">1. What is this part?</div>
+            <div className="mb-2 text-sm font-semibold text-fg-2">1. What is this part?</div>
             <div className="grid gap-2 sm:grid-cols-2">
               {r.names.map((n) => (
-                <button key={n.id} onClick={() => setName(n.id)} aria-pressed={name === n.id} className={clsx("focus-ring rounded-xl border-2 px-3 py-2.5 text-left text-sm", name === n.id ? "border-cool-400 bg-cool-500/15 text-white" : "border-white/10 text-slate-200 hover:border-white/25")}>
+                <button key={n.id} onClick={() => setName(n.id)} aria-pressed={name === n.id} className={clsx("focus-ring rounded-xl border-2 px-3 py-2.5 text-left text-sm", name === n.id ? "border-brand-500 bg-brand-50 text-fg" : "border-line text-fg hover:border-line-strong")}>
                   {n.text}
                 </button>
               ))}
             </div>
           </div>
           <div>
-            <div className="mb-2 text-sm font-semibold text-slate-300">2. What does it do?</div>
+            <div className="mb-2 text-sm font-semibold text-fg-2">2. What does it do?</div>
             <div className="grid gap-2">
               {r.purposes.map((n) => (
-                <button key={n.id} onClick={() => setPurpose(n.id)} aria-pressed={purpose === n.id} className={clsx("focus-ring rounded-xl border-2 px-3 py-2.5 text-left text-sm", purpose === n.id ? "border-cool-400 bg-cool-500/15 text-white" : "border-white/10 text-slate-200 hover:border-white/25")}>
+                <button key={n.id} onClick={() => setPurpose(n.id)} aria-pressed={purpose === n.id} className={clsx("focus-ring rounded-xl border-2 px-3 py-2.5 text-left text-sm", purpose === n.id ? "border-brand-500 bg-brand-50 text-fg" : "border-line text-fg hover:border-line-strong")}>
                   {n.text}
                 </button>
               ))}
@@ -74,15 +74,15 @@ export function BuildSystemPlayer({ puzzle, submit, busy }: PlayerProps<BuildPuz
   return (
     <Card className="space-y-4">
       <div>
-        <div className="font-semibold text-white">{puzzle.layout.title}</div>
-        <p className="text-sm text-slate-400">{puzzle.layout.brief} Tap a part, then tap a slot (or drag on desktop).</p>
+        <div className="font-semibold text-fg">{puzzle.layout.title}</div>
+        <p className="text-sm text-muted">{puzzle.layout.brief} Tap a part, then tap a slot (or drag on desktop).</p>
       </div>
-      <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-white/10 bg-ink-900">
+      <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-line screen">
         <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 h-full w-full" aria-hidden>
           <polygon points={s.map((x) => `${x.x},${x.y}`).join(" ")} fill="none" stroke="#38bdf8" strokeOpacity="0.35" strokeWidth="0.8" strokeDasharray="2 1.5" className="animate-flow" />
         </svg>
-        <div className="absolute left-2 top-2 rounded bg-cool-500/15 px-2 py-0.5 text-[10px] font-bold text-cool-300">INDOOR</div>
-        <div className="absolute right-2 top-2 rounded bg-heat-500/15 px-2 py-0.5 text-[10px] font-bold text-heat-400">OUTDOOR</div>
+        <div className="absolute left-2 top-2 rounded bg-brand-50 px-2 py-0.5 text-[10px] font-bold text-brand-700">INDOOR</div>
+        <div className="absolute right-2 top-2 rounded bg-heat-50 px-2 py-0.5 text-[10px] font-bold text-heat-700">OUTDOOR</div>
         {s.map((slot, idx) => (
           <button
             key={slot.id}
@@ -90,17 +90,17 @@ export function BuildSystemPlayer({ puzzle, submit, busy }: PlayerProps<BuildPuz
             onDragOver={(e) => e.preventDefault()}
             onDrop={(e) => drop(slot.id, e.dataTransfer.getData("text/plain"))}
             style={{ left: `${slot.x}%`, top: `${slot.y}%` }}
-            className={clsx("focus-ring absolute w-28 -translate-x-1/2 -translate-y-1/2 rounded-xl border-2 px-2 py-2 text-center text-xs sm:w-36 sm:text-sm", placed[slot.id] ? "border-cool-400 bg-cool-500/20 text-white" : held ? "animate-pulse border-dashed border-volt-400 bg-ink-800 text-volt-400" : "border-dashed border-white/25 bg-ink-800/90 text-slate-400")}
+            className={clsx("focus-ring absolute w-28 -translate-x-1/2 -translate-y-1/2 rounded-xl border-2 px-2 py-2 text-center text-xs sm:w-36 sm:text-sm", placed[slot.id] ? "border-brand-500 bg-brand-100 text-fg" : held ? "animate-pulse border-dashed border-volt-400 bg-surface text-volt-700" : "border-dashed border-line-strong bg-surface text-muted")}
             aria-label={`Slot ${idx + 1}: ${slot.hint}${placed[slot.id] ? `, holds ${nameOf(placed[slot.id])}` : ""}`}
           >
-            <div className="text-[10px] text-slate-500">{slot.hint}</div>
+            <div className="text-[10px] text-subtle">{slot.hint}</div>
             <div className="font-semibold">{placed[slot.id] ? nameOf(placed[slot.id]) : "?"}</div>
           </button>
         ))}
       </div>
       <div className="flex flex-wrap gap-2">
         {puzzle.parts.map((p) => (
-          <button key={p.id} draggable onDragStart={(e) => e.dataTransfer.setData("text/plain", p.id)} onClick={() => setHeld(held === p.id ? null : p.id)} aria-pressed={held === p.id} className={clsx("focus-ring rounded-xl border px-3 py-2 text-sm", held === p.id ? "border-volt-400 bg-volt-400/15 text-white" : used.has(p.id) ? "border-white/5 text-slate-500" : "border-white/15 bg-white/[0.03] text-slate-200 hover:border-white/30")}>
+          <button key={p.id} draggable onDragStart={(e) => e.dataTransfer.setData("text/plain", p.id)} onClick={() => setHeld(held === p.id ? null : p.id)} aria-pressed={held === p.id} className={clsx("focus-ring rounded-xl border px-3 py-2 text-sm", held === p.id ? "border-volt-400 bg-volt-50 text-fg" : used.has(p.id) ? "border-line text-subtle" : "border-line-strong bg-surface-2 text-fg hover:border-line-strong")}>
             {p.name}
           </button>
         ))}
@@ -118,13 +118,13 @@ export function MatchComponentPlayer({ puzzle, submit, busy }: PlayerProps<Match
   const left = puzzle.left.map((l, i) => ({ id: l.id, text: l.image ? `Picture ${i + 1}` : l.text }));
   return (
     <Card className="space-y-4">
-      <p className="text-slate-300">{puzzle.mode === "picture" ? "Match each pictured part to its name." : "Match each component to its function."}</p>
+      <p className="text-fg-2">{puzzle.mode === "picture" ? "Match each pictured part to its name." : "Match each component to its function."}</p>
       {puzzle.mode === "picture" && (
         <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
           {puzzle.left.map((l, i) => (
             <figure key={l.id} className="text-center">
               <PartArt id={l.image!} className="w-full" />
-              <figcaption className="mt-1 text-xs font-bold text-slate-400">Picture {i + 1}</figcaption>
+              <figcaption className="mt-1 text-xs font-bold text-muted">Picture {i + 1}</figcaption>
             </figure>
           ))}
         </div>

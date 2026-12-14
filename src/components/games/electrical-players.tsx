@@ -48,11 +48,11 @@ export function WireItRightPlayer({ puzzle: { puzzle }, submit, busy }: PlayerPr
   return (
     <Card className="space-y-4">
       <div>
-        <div className="font-semibold text-white">{puzzle.title}</div>
-        <p className="text-sm text-slate-400">{puzzle.brief}</p>
-        <p className="mt-1 text-xs text-slate-500">Tap one terminal, then another, to run a wire. A terminal can hold several wires.</p>
+        <div className="font-semibold text-fg">{puzzle.title}</div>
+        <p className="text-sm text-muted">{puzzle.brief}</p>
+        <p className="mt-1 text-xs text-subtle">Tap one terminal, then another, to run a wire. A terminal can hold several wires.</p>
       </div>
-      <div className="overflow-x-auto rounded-2xl border border-white/10 bg-ink-900">
+      <div className="overflow-x-auto rounded-2xl border border-line screen">
         <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full min-w-[640px]" role="img" aria-label="Wiring board">
           {layout.boxes.map(({ d, x, y, bw, bh }) => (
             <g key={d.id}>
@@ -87,12 +87,12 @@ export function WireItRightPlayer({ puzzle: { puzzle }, submit, busy }: PlayerPr
       {wires.length > 0 && (
         <ul className="grid gap-1.5 sm:grid-cols-2">
           {wires.map(([a, b], i) => (
-            <li key={i} className="flex items-center gap-2 rounded-lg bg-white/[0.04] px-3 py-1.5 text-sm text-slate-200">
+            <li key={i} className="flex items-center gap-2 rounded-lg bg-surface-2 px-3 py-1.5 text-sm text-fg">
               <span className="h-3 w-3 shrink-0 rounded-full" style={{ background: WIRE_COLORS[i % WIRE_COLORS.length] }} />
               <span className="flex-1">
                 {label(a)} → {label(b)}
               </span>
-              <button onClick={() => setWires(wires.filter((_, j) => j !== i))} className="focus-ring rounded p-1 text-slate-400 hover:text-bad-400" aria-label="Remove wire">
+              <button onClick={() => setWires(wires.filter((_, j) => j !== i))} className="focus-ring rounded p-1 text-muted hover:text-bad-700" aria-label="Remove wire">
                 <Trash2 size={15} />
               </button>
             </li>
@@ -146,12 +146,12 @@ export function ElectricalDetectivePlayer({ runId, puzzle, submit, busy }: Playe
   return (
     <Card className="space-y-4">
       <div className="flex items-center justify-between">
-        <div className="font-semibold text-white">
+        <div className="font-semibold text-fg">
           Circuit {i + 1}/{puzzle.rounds.length}: {c.title}
         </div>
       </div>
       <Notice tone="cool">{r.symptom} The circuit is live (simulated). Place your meter leads and find the open component.</Notice>
-      <div className="overflow-x-auto rounded-2xl border border-white/10 bg-ink-900">
+      <div className="overflow-x-auto rounded-2xl border border-line screen">
         <svg viewBox="0 0 1000 200" className="h-auto w-full min-w-[640px]" role="img" aria-label="Ladder circuit">
           <line x1={X0} y1={100} x2={1000 - X0} y2={100} stroke="#facc15" strokeWidth={3} />
           {c.elements.map((e, k) => {
@@ -179,12 +179,12 @@ export function ElectricalDetectivePlayer({ runId, puzzle, submit, busy }: Playe
           })}
         </svg>
       </div>
-      <div className="flex flex-wrap items-center gap-3 text-sm text-slate-300">
+      <div className="flex flex-wrap items-center gap-3 text-sm text-fg-2">
         <span>
-          Red lead: <b className="text-white">{a ? ptLabel(a) : "tap a point"}</b>
+          Red lead: <b className="text-fg">{a ? ptLabel(a) : "tap a point"}</b>
         </span>
         <span>
-          Black lead: <b className="text-white">{b ? ptLabel(b) : "tap a point"}</b>
+          Black lead: <b className="text-fg">{b ? ptLabel(b) : "tap a point"}</b>
         </span>
         <Button size="sm" disabled={!a || !b || probing} onClick={probe}>
           Read meter (V~)
@@ -197,20 +197,20 @@ export function ElectricalDetectivePlayer({ runId, puzzle, submit, busy }: Playe
       {readings.length > 0 && (
         <div className="space-y-1">
           {readings.map((x, k) => (
-            <div key={k} className="flex justify-between rounded-lg bg-white/[0.04] px-3 py-2 font-mono text-sm">
-              <span className="text-slate-400">
+            <div key={k} className="flex justify-between rounded-lg bg-surface-2 px-3 py-2 font-mono text-sm">
+              <span className="text-muted">
                 {x.a} → {x.b}
               </span>
-              <span className="font-bold text-volt-400">{x.v} VAC</span>
+              <span className="font-bold text-volt-700">{x.v} VAC</span>
             </div>
           ))}
         </div>
       )}
       <div>
-        <div className="mb-2 text-sm font-semibold text-white">Which component is open?</div>
+        <div className="mb-2 text-sm font-semibold text-fg">Which component is open?</div>
         <div className="flex flex-wrap gap-2">
           {c.elements.map((e) => (
-            <button key={e.id} onClick={() => setPick(e.id)} aria-pressed={pick === e.id} className={clsx("focus-ring rounded-xl border-2 px-3 py-2 text-sm", pick === e.id ? "border-cool-400 bg-cool-500/15 text-white" : "border-white/10 text-slate-200")}>
+            <button key={e.id} onClick={() => setPick(e.id)} aria-pressed={pick === e.id} className={clsx("focus-ring rounded-xl border-2 px-3 py-2 text-sm", pick === e.id ? "border-brand-500 bg-brand-50 text-fg" : "border-line text-fg")}>
               {e.label}
             </button>
           ))}

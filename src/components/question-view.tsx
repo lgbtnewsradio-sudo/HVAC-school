@@ -46,24 +46,24 @@ export function QuestionView({
   return (
     <div className="animate-rise space-y-5">
       {q.visual && <Diagram name={q.visual} />}
-      <h2 className="font-display text-xl font-semibold leading-snug text-white sm:text-2xl">{q.prompt}</h2>
+      <h2 className="font-display text-xl font-semibold leading-snug text-fg sm:text-2xl">{q.prompt}</h2>
       <div aria-live="polite">
         <Inputs q={q} resp={resp} setResp={setResp} locked={locked} />
       </div>
       {showHint && q.hint && !result && (
         <div>
           {hint ? (
-            <div className="flex gap-2 rounded-xl bg-volt-400/10 p-3 text-sm text-yellow-100">
-              <Lightbulb size={18} className="shrink-0 text-volt-400" aria-hidden /> {q.hint}
+            <div className="flex gap-2 rounded-xl bg-volt-50 p-3 text-sm text-volt-800">
+              <Lightbulb size={18} className="shrink-0 text-volt-700" aria-hidden /> {q.hint}
             </div>
           ) : (
-            <button onClick={() => setHint(true)} className="focus-ring flex items-center gap-1.5 rounded-lg text-sm font-semibold text-volt-400 hover:text-yellow-200">
+            <button onClick={() => setHint(true)} className="focus-ring flex items-center gap-1.5 rounded-lg text-sm font-semibold text-volt-700 hover:text-volt-800">
               <Lightbulb size={16} aria-hidden /> Show a hint
             </button>
           )}
         </div>
       )}
-      {error && <div className="rounded-xl bg-bad-500/10 p-3 text-sm text-red-200" role="alert">{error}</div>}
+      {error && <div className="rounded-xl bg-bad-50 p-3 text-sm text-bad-800" role="alert">{error}</div>}
       {result && <Feedback r={result} />}
       <div className="flex flex-wrap gap-3">
         {!result && (
@@ -103,16 +103,16 @@ function isReady(q: PublicQuestion, r: Response | null) {
 
 function Feedback({ r }: { r: Graded }) {
   return (
-    <div className={clsx("animate-pop rounded-2xl border p-4", r.correct ? "border-ok-400/40 bg-ok-500/10" : "border-bad-400/40 bg-bad-500/10")} role="status">
-      <div className={clsx("flex items-center gap-2 font-bold", r.correct ? "text-ok-400" : "text-bad-400")}>
+    <div className={clsx("animate-pop rounded-2xl border p-4", r.correct ? "border-ok-200 bg-ok-50" : "border-bad-200 bg-bad-50")} role="status">
+      <div className={clsx("flex items-center gap-2 font-bold", r.correct ? "text-ok-700" : "text-bad-700")}>
         {r.correct ? <Check size={20} aria-hidden /> : <X size={20} aria-hidden />}
         {r.correct ? pick(["Nice work!", "Correct!", "Exactly right.", "You've got it."], r.explanation) : r.score > 0 ? "Partly right" : "Not quite"}
       </div>
-      {!r.correct && <div className="mt-2 text-sm text-slate-200"><span className="font-semibold text-white">Answer: </span>{r.correctAnswer}</div>}
+      {!r.correct && <div className="mt-2 text-sm text-fg"><span className="font-semibold text-fg">Answer: </span>{r.correctAnswer}</div>}
       {r.feedback.map((f) => (
-        <div key={f.id} className={clsx("mt-2 text-sm", f.correct ? "text-green-100" : "text-red-100")}>• {f.text}</div>
+        <div key={f.id} className={clsx("mt-2 text-sm", f.correct ? "text-ok-800" : "text-bad-800")}>• {f.text}</div>
       ))}
-      <div className="mt-2 text-sm leading-relaxed text-slate-300"><RichText text={r.explanation} /></div>
+      <div className="mt-2 text-sm leading-relaxed text-fg-2"><RichText text={r.explanation} /></div>
     </div>
   );
 }
@@ -124,7 +124,7 @@ function Inputs({ q, resp, setResp, locked }: { q: PublicQuestion; resp: Respons
     const sel = new Set(multi ? ((resp as string[]) ?? []) : resp ? [resp as string] : []);
     return (
       <div className="grid gap-3" role={multi ? "group" : "radiogroup"} aria-label="Answer choices">
-        {multi && <div className="text-sm text-slate-400">Select all that apply.</div>}
+        {multi && <div className="text-sm text-muted">Select all that apply.</div>}
         {q.options.map((o, i) => {
           const on = sel.has(o.id);
           return (
@@ -142,9 +142,9 @@ function Inputs({ q, resp, setResp, locked }: { q: PublicQuestion; resp: Respons
                   setResp([...s]);
                 } else setResp(o.id);
               }}
-              className={clsx("focus-ring flex min-h-14 items-center gap-3 rounded-2xl border-2 px-4 py-3 text-left text-[15px] transition", on ? "border-cool-400 bg-cool-500/15 text-white" : "border-white/10 bg-white/[0.03] text-slate-200 hover:border-white/25")}
+              className={clsx("focus-ring flex min-h-14 items-center gap-3 rounded-2xl border-2 px-4 py-3 text-left text-[15px] transition", on ? "border-brand-500 bg-brand-50 text-fg" : "border-line bg-surface-2 text-fg hover:border-line-strong")}
             >
-              <span className={clsx("grid h-7 w-7 shrink-0 place-items-center rounded-lg border text-xs font-bold", on ? "border-cool-400 bg-cool-400 text-ink-950" : "border-white/20 text-slate-400")}>{multi ? (on ? "✓" : "") : String.fromCharCode(65 + i)}</span>
+              <span className={clsx("grid h-7 w-7 shrink-0 place-items-center rounded-lg border text-xs font-bold", on ? "border-brand-500 bg-brand-500 text-white" : "border-line-strong text-muted")}>{multi ? (on ? "✓" : "") : String.fromCharCode(65 + i)}</span>
               {o.text}
             </button>
           );
@@ -156,7 +156,7 @@ function Inputs({ q, resp, setResp, locked }: { q: PublicQuestion; resp: Respons
     return (
       <div className="grid grid-cols-2 gap-3" role="radiogroup" aria-label="True or false">
         {[true, false].map((v) => (
-          <button key={String(v)} type="button" disabled={locked} role="radio" aria-checked={resp === v} onClick={() => setResp(v)} className={clsx("focus-ring h-16 rounded-2xl border-2 text-lg font-bold transition", resp === v ? "border-cool-400 bg-cool-500/15 text-white" : "border-white/10 bg-white/[0.03] text-slate-300 hover:border-white/25")}>
+          <button key={String(v)} type="button" disabled={locked} role="radio" aria-checked={resp === v} onClick={() => setResp(v)} className={clsx("focus-ring h-16 rounded-2xl border-2 text-lg font-bold transition", resp === v ? "border-brand-500 bg-brand-50 text-fg" : "border-line bg-surface-2 text-fg-2 hover:border-line-strong")}>
             {v ? "True" : "False"}
           </button>
         ))}
@@ -167,8 +167,8 @@ function Inputs({ q, resp, setResp, locked }: { q: PublicQuestion; resp: Respons
     return (
       <label className="flex max-w-xs items-center gap-3">
         <span className="sr-only">Your answer</span>
-        <input type="number" inputMode="decimal" step="any" disabled={locked} value={resp === null ? "" : String(resp)} onChange={(e) => setResp(e.target.value === "" ? (null as never) : Number(e.target.value))} className="focus-ring h-14 w-full rounded-2xl border-2 border-white/10 bg-white/[0.03] px-4 text-xl font-bold text-white" placeholder="0" />
-        {q.unit && <span className="text-lg font-semibold text-slate-400">{q.unit}</span>}
+        <input type="number" inputMode="decimal" step="any" disabled={locked} value={resp === null ? "" : String(resp)} onChange={(e) => setResp(e.target.value === "" ? (null as never) : Number(e.target.value))} className="focus-ring h-14 w-full rounded-2xl border-2 border-line bg-surface-2 px-4 text-xl font-bold text-fg" placeholder="0" />
+        {q.unit && <span className="text-lg font-semibold text-muted">{q.unit}</span>}
       </label>
     );
   }
@@ -189,13 +189,13 @@ export function OrderInput({ items, order, setOrder, locked }: { items: { id: st
   return (
     <ol className="grid gap-2" aria-label="Reorder the steps">
       {order.map((id, i) => (
-        <li key={id} className="flex items-center gap-2 rounded-2xl border border-white/10 bg-white/[0.03] p-2 pl-3">
-          <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-ink-700 text-xs font-bold text-cool-300">{i + 1}</span>
-          <span className="flex-1 text-[15px] text-slate-100">{byId.get(id)?.text}</span>
-          <button type="button" disabled={locked || i === 0} onClick={() => move(i, -1)} className="focus-ring grid h-10 w-10 place-items-center rounded-xl bg-white/5 text-slate-300 hover:bg-white/10 disabled:opacity-30" aria-label={`Move "${byId.get(id)?.text}" up`}>
+        <li key={id} className="flex items-center gap-2 rounded-2xl border border-line bg-surface-2 p-2 pl-3">
+          <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-surface-2 text-xs font-bold text-brand-700">{i + 1}</span>
+          <span className="flex-1 text-[15px] text-fg">{byId.get(id)?.text}</span>
+          <button type="button" disabled={locked || i === 0} onClick={() => move(i, -1)} className="focus-ring grid h-10 w-10 place-items-center rounded-xl bg-surface-2 text-fg-2 hover:bg-surface-3 disabled:opacity-30" aria-label={`Move "${byId.get(id)?.text}" up`}>
             <ArrowUp size={18} />
           </button>
-          <button type="button" disabled={locked || i === order.length - 1} onClick={() => move(i, 1)} className="focus-ring grid h-10 w-10 place-items-center rounded-xl bg-white/5 text-slate-300 hover:bg-white/10 disabled:opacity-30" aria-label={`Move "${byId.get(id)?.text}" down`}>
+          <button type="button" disabled={locked || i === order.length - 1} onClick={() => move(i, 1)} className="focus-ring grid h-10 w-10 place-items-center rounded-xl bg-surface-2 text-fg-2 hover:bg-surface-3 disabled:opacity-30" aria-label={`Move "${byId.get(id)?.text}" down`}>
             <ArrowDown size={18} />
           </button>
         </li>
@@ -212,15 +212,15 @@ export function MatchInput({ left, right, map, setMap, locked }: { left: { id: s
   return (
     <div className="grid gap-4 sm:grid-cols-2">
       <div className="grid content-start gap-2">
-        <div className="text-xs font-bold uppercase tracking-wider text-slate-500">1 · Tap an item</div>
+        <div className="text-xs font-bold uppercase tracking-wider text-subtle">1 · Tap an item</div>
         {left.map((l) => (
-          <button key={l.id} type="button" disabled={locked} onClick={() => setActive(l.id)} aria-pressed={active === l.id} className={clsx("focus-ring min-h-12 rounded-xl border-2 px-3 py-2 text-left text-sm transition", active === l.id ? "border-white bg-white/10 text-white" : "border-white/10 bg-white/[0.03] text-slate-200")} style={map[l.id] ? { borderColor: colorOf(l.id) } : undefined}>
+          <button key={l.id} type="button" disabled={locked} onClick={() => setActive(l.id)} aria-pressed={active === l.id} className={clsx("focus-ring min-h-12 rounded-xl border-2 px-3 py-2 text-left text-sm transition", active === l.id ? "border-fg bg-surface-3 text-fg" : "border-line bg-surface-2 text-fg")} style={map[l.id] ? { borderColor: colorOf(l.id) } : undefined}>
             {l.text}
           </button>
         ))}
       </div>
       <div className="grid content-start gap-2">
-        <div className="text-xs font-bold uppercase tracking-wider text-slate-500">2 · Tap its match</div>
+        <div className="text-xs font-bold uppercase tracking-wider text-subtle">2 · Tap its match</div>
         {right.map((r) => {
           const owner = Object.entries(map).find(([, v]) => v === r.id)?.[0];
           return (
@@ -237,7 +237,7 @@ export function MatchInput({ left, right, map, setMap, locked }: { left: { id: s
                 const nextLeft = left.find((l) => !m[l.id]);
                 setActive(nextLeft?.id ?? null);
               }}
-              className={clsx("focus-ring min-h-12 rounded-xl border-2 px-3 py-2 text-left text-sm transition", usedRight.has(r.id) ? "text-white" : "border-white/10 bg-white/[0.03] text-slate-300 hover:border-white/25")}
+              className={clsx("focus-ring min-h-12 rounded-xl border-2 px-3 py-2 text-left text-sm transition", usedRight.has(r.id) ? "text-fg" : "border-line bg-surface-2 text-fg-2 hover:border-line-strong")}
               style={owner ? { borderColor: colorOf(owner), background: `${colorOf(owner)}1a` } : undefined}
             >
               {r.text}

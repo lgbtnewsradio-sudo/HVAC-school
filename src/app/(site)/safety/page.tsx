@@ -27,11 +27,11 @@ export default function Safety() {
       <ul>
         {Object.values(SOURCES).map((s) => (
           <li key={s.id}>
-            {s.url ? <a className="text-cool-300 hover:underline" href={s.url} target="_blank" rel="noopener noreferrer">{s.title}</a> : s.title} — {s.publisher}
+            {s.url ? <a className="text-brand-700 hover:underline" href={s.url} target="_blank" rel="noopener noreferrer">{s.title}</a> : s.title} — {s.publisher}
           </li>
         ))}
       </ul>
-      <p className="text-sm text-slate-500">No affiliation with or endorsement by any organization listed is stated or implied.</p>
+      <p className="text-sm text-subtle">No affiliation with or endorsement by any organization listed is stated or implied.</p>
     </ProsePage>
   );
 }

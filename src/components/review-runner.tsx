@@ -28,16 +28,16 @@ export function ReviewRunner({ due }: { due: number }) {
   if (empty)
     return (
       <Card className="text-center">
-        <p className="text-slate-300">Nothing to review yet. Complete a lesson and the questions you answer will come back here at the right time.</p>
+        <p className="text-fg-2">Nothing to review yet. Complete a lesson and the questions you answer will come back here at the right time.</p>
         <LinkButton href="/learn" className="mt-4">Go to lessons</LinkButton>
       </Card>
     );
   if (!run)
     return (
       <Card className="space-y-4 text-center">
-        <Repeat className="mx-auto text-cool-300" size={40} />
-        <div className="font-display text-4xl font-bold text-white">{due}</div>
-        <p className="text-slate-300">{due ? "concepts are due. Missed questions come back sooner; mastered ones space out over weeks." : "Nothing is due right now — you can still practice the cards coming up next."}</p>
+        <Repeat className="mx-auto text-brand-700" size={40} />
+        <div className="font-display text-4xl font-bold text-fg">{due}</div>
+        <p className="text-fg-2">{due ? "concepts are due. Missed questions come back sooner; mastered ones space out over weeks." : "Nothing is due right now — you can still practice the cards coming up next."}</p>
         {err && <Notice tone="bad">{err}</Notice>}
         <Button size="lg" onClick={start} disabled={busy}>
           {busy ? "Loading…" : due ? "Start review" : "Practice anyway"}
@@ -47,8 +47,8 @@ export function ReviewRunner({ due }: { due: number }) {
   if (i >= run.questions.length)
     return (
       <Card className="space-y-3 text-center">
-        <div className="font-display text-3xl font-bold text-white">Review complete</div>
-        <p className="text-slate-300">
+        <div className="font-display text-3xl font-bold text-fg">Review complete</div>
+        <p className="text-fg-2">
           {stats.correct}/{run.questions.length} correct · +{stats.xp} XP
         </p>
         <div className="flex justify-center gap-3">

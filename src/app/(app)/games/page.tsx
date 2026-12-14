@@ -28,15 +28,15 @@ export default async function GamesPage() {
           const locked = g.pro && !pro;
           return (
             <Link key={g.id} href={locked ? "/pricing?from=game" : `/games/${g.id}`} className="focus-ring group">
-              <Card className="h-full transition group-hover:border-cool-400/40">
+              <Card className="h-full transition group-hover:border-brand-200">
                 <div className="flex items-start justify-between">
-                  <span className="grid h-12 w-12 place-items-center rounded-2xl bg-cool-500/15 text-cool-300">
+                  <span className="grid h-12 w-12 place-items-center rounded-2xl bg-brand-50 text-brand-700">
                     <Icon name={g.icon} />
                   </span>
-                  <span className="font-display text-3xl font-bold text-white/10">{g.letter}</span>
+                  <span className="font-display text-3xl font-bold text-fg/10">{g.letter}</span>
                 </div>
-                <div className="mt-3 font-display text-lg font-bold text-white">{g.title}</div>
-                <p className="text-sm text-slate-400">{g.tagline}</p>
+                <div className="mt-3 font-display text-lg font-bold text-fg">{g.title}</div>
+                <p className="text-sm text-muted">{g.tagline}</p>
                 <div className="mt-3 flex flex-wrap gap-1.5">
                   {g.skills.map((s) => (
                     <Pill key={s}>{SKILL_LABELS[s]}</Pill>

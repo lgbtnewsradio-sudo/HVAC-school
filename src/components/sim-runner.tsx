@@ -18,14 +18,14 @@ export function SimLauncher({ scenario, mode }: { scenario: PublicScenario; mode
     <div className="mx-auto max-w-2xl space-y-5">
       <Ticket s={scenario} />
       <Card>
-        <div className="mb-2 font-semibold text-white">Before you go</div>
-        <ul className="space-y-1.5 text-sm text-slate-300">
+        <div className="mb-2 font-semibold text-fg">Before you go</div>
+        <ul className="space-y-1.5 text-sm text-fg-2">
           <li>• Gather evidence before replacing parts — guesses cost the customer money and cost you points.</li>
           <li>• Resistance and capacitance tests require lockout/tagout and verified zero voltage. Capacitors must be discharged.</li>
           <li>• Live voltage/amp readings in the simulator represent work by qualified technicians with proper PPE.</li>
           <li>• Verify the system works after your repair, then close the ticket with your diagnosis.</li>
         </ul>
-        <div className="mt-3 text-xs text-slate-500">Mode: {mode === "advanced" ? "Advanced (no hints, +25% XP)" : "Beginner (hints available, −3 points each)"}</div>
+        <div className="mt-3 text-xs text-subtle">Mode: {mode === "advanced" ? "Advanced (no hints, +25% XP)" : "Beginner (hints available, −3 points each)"}</div>
       </Card>
       {err && <Notice tone="bad">{err}</Notice>}
       <Button
@@ -51,25 +51,25 @@ export function SimLauncher({ scenario, mode }: { scenario: PublicScenario; mode
 
 function Ticket({ s, compact }: { s: PublicScenario; compact?: boolean }) {
   return (
-    <Card className="border-heat-400/20">
+    <Card className="border-heat-200">
       <div className="flex flex-wrap items-center gap-2">
         <Pill tone="heat">Service call</Pill>
         <Pill>{["", "Beginner", "Intermediate", "Advanced"][s.level]}</Pill>
-        <span className="text-sm text-slate-400">{s.customer}</span>
+        <span className="text-sm text-muted">{s.customer}</span>
       </div>
-      <p className={clsx("mt-3 font-display font-semibold text-white", compact ? "text-lg" : "text-2xl")}>&ldquo;{s.complaint}&rdquo;</p>
+      <p className={clsx("mt-3 font-display font-semibold text-fg", compact ? "text-lg" : "text-2xl")}>&ldquo;{s.complaint}&rdquo;</p>
       <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1 text-sm sm:grid-cols-3">
         {Object.entries({ Equipment: s.equipment.type, Age: s.equipment.age, Refrigerant: s.equipment.refrigerant, Metering: s.equipment.metering, Size: s.equipment.tonnage, Conditions: s.conditions }).map(
           ([k, v]) =>
             v && (
               <div key={k}>
-                <dt className="text-xs text-slate-500">{k}</dt>
-                <dd className="text-slate-200">{v}</dd>
+                <dt className="text-xs text-subtle">{k}</dt>
+                <dd className="text-fg">{v}</dd>
               </div>
             ),
         )}
       </dl>
-      {s.equipment.notes && <div className="mt-2 text-sm text-volt-400">Note: {s.equipment.notes}</div>}
+      {s.equipment.notes && <div className="mt-2 text-sm text-volt-700">Note: {s.equipment.notes}</div>}
     </Card>
   );
 }
@@ -114,7 +114,7 @@ export function SimRunner({ runId, scenario: s, state: initial, mode, score: ini
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center gap-2">
-        <h1 className="mr-auto font-display text-xl font-bold text-white">{s.title}</h1>
+        <h1 className="mr-auto font-display text-xl font-bold text-fg">{s.title}</h1>
         <Pill tone={st.power ? "volt" : "ok"}>
           {st.power ? <Zap size={14} /> : <Lock size={14} />} {st.power ? "Energized" : st.verifiedDead ? "Locked out · verified 0 V" : "Locked out"}
         </Pill>
@@ -127,9 +127,9 @@ export function SimRunner({ runId, scenario: s, state: initial, mode, score: ini
         </Pill>
       </div>
 
-      <div className="flex gap-1 rounded-xl bg-white/5 p-1 lg:hidden" role="tablist">
+      <div className="flex gap-1 rounded-xl bg-surface-2 p-1 lg:hidden" role="tablist">
         {(["site", "notes", "repair"] as const).map((t) => (
-          <button key={t} role="tab" aria-selected={tab === t} onClick={() => setTab(t)} className={clsx("flex-1 rounded-lg py-2 text-sm font-semibold capitalize", tab === t ? "bg-cool-500 text-ink-950" : "text-slate-300")}>
+          <button key={t} role="tab" aria-selected={tab === t} onClick={() => setTab(t)} className={clsx("flex-1 rounded-lg py-2 text-sm font-semibold capitalize", tab === t ? "bg-brand-600 text-white" : "text-fg-2")}>
             {t === "notes" ? `Notes (${st.log.length})` : t === "repair" ? "Repair & close" : "On site"}
           </button>
         ))}
@@ -140,17 +140,17 @@ export function SimRunner({ runId, scenario: s, state: initial, mode, score: ini
       <div className="grid gap-4 lg:grid-cols-[1fr_380px]">
         <div className={clsx("space-y-4", tab !== "site" && "hidden lg:block")}>
           <details className="glass rounded-2xl p-4" open={st.log.length === 0}>
-            <summary className="cursor-pointer font-semibold text-white">Service ticket</summary>
+            <summary className="cursor-pointer font-semibold text-fg">Service ticket</summary>
             <div className="mt-3">
               <Ticket s={s} compact />
             </div>
           </details>
 
           <Card>
-            <div className="mb-3 text-xs font-bold uppercase tracking-wider text-slate-400">Walk the site</div>
+            <div className="mb-3 text-xs font-bold uppercase tracking-wider text-muted">Walk the site</div>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
               {s.locations.map((l) => (
-                <button key={l.id} onClick={() => setLoc(l.id)} aria-pressed={loc === l.id} className={clsx("focus-ring flex flex-col items-center gap-1 rounded-xl border p-3 text-center text-sm transition", loc === l.id ? "border-cool-400 bg-cool-500/15 text-white" : "border-white/10 bg-white/[0.02] text-slate-300 hover:border-white/25")}>
+                <button key={l.id} onClick={() => setLoc(l.id)} aria-pressed={loc === l.id} className={clsx("focus-ring flex flex-col items-center gap-1 rounded-xl border p-3 text-center text-sm transition", loc === l.id ? "border-brand-500 bg-brand-50 text-fg" : "border-line bg-surface-2 text-fg-2 hover:border-line-strong")}>
                   <Icon name={l.icon} size={22} />
                   {l.label}
                 </button>
@@ -160,7 +160,7 @@ export function SimRunner({ runId, scenario: s, state: initial, mode, score: ini
 
           <Card>
             <div className="mb-3 flex items-center justify-between">
-              <div className="font-display text-lg font-bold text-white">{location.label}</div>
+              <div className="font-display text-lg font-bold text-fg">{location.label}</div>
               <Button size="sm" variant="secondary" disabled={busy} onClick={() => act({ t: "inspect", loc })}>
                 <Eye size={16} /> Visual inspection
               </Button>
@@ -170,27 +170,27 @@ export function SimRunner({ runId, scenario: s, state: initial, mode, score: ini
                 {locMeasures.map((m) => {
                   const tool = s.tools.find((t) => t.id === m.tool)!;
                   return (
-                    <button key={m.id} disabled={busy} onClick={() => act({ t: "measure", m: m.id })} className="focus-ring flex items-start gap-3 rounded-xl border border-white/10 bg-white/[0.02] p-3 text-left hover:border-cool-400/40 hover:bg-white/[0.05] disabled:opacity-60">
-                      <Icon name={tool.icon} className="mt-0.5 shrink-0 text-cool-300" size={18} />
+                    <button key={m.id} disabled={busy} onClick={() => act({ t: "measure", m: m.id })} className="focus-ring flex items-start gap-3 rounded-xl border border-line bg-surface-2 p-3 text-left hover:border-brand-200 hover:bg-surface-2 disabled:opacity-60">
+                      <Icon name={tool.icon} className="mt-0.5 shrink-0 text-brand-700" size={18} />
                       <span className="flex-1">
-                        <span className="block text-sm font-medium text-white">{m.label}</span>
-                        <span className="text-xs text-slate-500">
+                        <span className="block text-sm font-medium text-fg">{m.label}</span>
+                        <span className="text-xs text-subtle">
                           {tool.label}
                           {m.power === "off" ? " · de-energized test" : m.power === "on" ? " · live test" : ""}
                         </span>
                       </span>
-                      {measured.has(m.id) && <CheckCircle2 size={16} className="text-ok-400" />}
+                      {measured.has(m.id) && <CheckCircle2 size={16} className="text-ok-700" />}
                     </button>
                   );
                 })}
               </div>
             ) : (
-              <p className="text-sm text-slate-400">No instrument tests here — use a visual inspection.</p>
+              <p className="text-sm text-muted">No instrument tests here — use a visual inspection.</p>
             )}
           </Card>
 
           <Card>
-            <div className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-400">
+            <div className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-muted">
               <ShieldCheck size={16} /> Safety & power
             </div>
             <div className="flex flex-wrap gap-2">
@@ -213,12 +213,12 @@ export function SimRunner({ runId, scenario: s, state: initial, mode, score: ini
           </Card>
 
           <Card>
-            <div className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-400">
+            <div className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-muted">
               <MessageCircle size={16} /> Ask the customer
             </div>
             <div className="flex flex-wrap gap-2">
               {s.questions.map((q) => (
-                <button key={q.id} disabled={busy || asked.has(q.id)} onClick={() => act({ t: "ask", q: q.id })} className="focus-ring rounded-full border border-white/10 px-3 py-1.5 text-sm text-slate-200 hover:border-cool-400/40 disabled:border-transparent disabled:bg-white/5 disabled:text-slate-500">
+                <button key={q.id} disabled={busy || asked.has(q.id)} onClick={() => act({ t: "ask", q: q.id })} className="focus-ring rounded-full border border-line px-3 py-1.5 text-sm text-fg hover:border-brand-200 disabled:border-transparent disabled:bg-surface-2 disabled:text-subtle">
                   {q.text}
                 </button>
               ))}
@@ -230,27 +230,27 @@ export function SimRunner({ runId, scenario: s, state: initial, mode, score: ini
           <div className={clsx(tab !== "notes" && "hidden lg:block")}>
             <Card className="lg:sticky lg:top-20">
               <div className="mb-3 flex items-center justify-between">
-                <div className="flex items-center gap-2 font-semibold text-white">
+                <div className="flex items-center gap-2 font-semibold text-fg">
                   <ClipboardList size={18} /> Field notes
                 </div>
                 {mode !== "advanced" && st.hintsUsed < s.hintsAvailable && (
-                  <button disabled={busy} onClick={() => act({ t: "hint" })} className="focus-ring flex items-center gap-1 rounded-lg px-2 py-1 text-sm font-semibold text-volt-400 hover:bg-volt-400/10">
+                  <button disabled={busy} onClick={() => act({ t: "hint" })} className="focus-ring flex items-center gap-1 rounded-lg px-2 py-1 text-sm font-semibold text-volt-700 hover:bg-volt-50">
                     <Lightbulb size={16} /> Hint (−3)
                   </button>
                 )}
               </div>
               <div className="max-h-[60vh] space-y-2 overflow-y-auto pr-1" aria-live="polite">
-                {st.log.length === 0 && <p className="text-sm text-slate-500">Your findings will appear here. Start by talking to the customer or inspecting the equipment.</p>}
+                {st.log.length === 0 && <p className="text-sm text-subtle">Your findings will appear here. Start by talking to the customer or inspecting the equipment.</p>}
                 {[...st.log].reverse().map((l, i) => (
-                  <div key={st.log.length - i} className={clsx("animate-rise rounded-xl border p-3 text-sm", l.safety?.severity === "critical" ? "border-bad-400/50 bg-bad-500/10" : l.safety ? "border-volt-400/40 bg-volt-400/10" : l.outcome === "not-fixed" ? "border-heat-400/40 bg-heat-500/10" : l.outcome === "fixed" ? "border-ok-400/40 bg-ok-500/10" : "border-white/10 bg-white/[0.03]")}>
-                    <div className="flex justify-between gap-2 text-xs text-slate-400">
+                  <div key={st.log.length - i} className={clsx("animate-rise rounded-xl border p-3 text-sm", l.safety?.severity === "critical" ? "border-bad-200 bg-bad-50" : l.safety ? "border-volt-200 bg-volt-50" : l.outcome === "not-fixed" ? "border-heat-200 bg-heat-50" : l.outcome === "fixed" ? "border-ok-200 bg-ok-50" : "border-line bg-surface-2")}>
+                    <div className="flex justify-between gap-2 text-xs text-muted">
                       <span>{l.title}</span>
                       <span className="shrink-0">{l.minute}m</span>
                     </div>
-                    {l.reading && <div className="mt-1 font-mono text-lg font-bold text-white">{l.reading.value}</div>}
-                    {l.text && <div className="mt-1 text-slate-200">{l.text}</div>}
+                    {l.reading && <div className="mt-1 font-mono text-lg font-bold text-fg">{l.reading.value}</div>}
+                    {l.text && <div className="mt-1 text-fg">{l.text}</div>}
                     {l.safety && (
-                      <div className={clsx("mt-2 flex gap-2 text-sm font-medium", l.safety.severity === "critical" ? "text-red-200" : "text-yellow-100")}>
+                      <div className={clsx("mt-2 flex gap-2 text-sm font-medium", l.safety.severity === "critical" ? "text-bad-800" : "text-volt-800")}>
                         <AlertTriangle size={16} className="mt-0.5 shrink-0" /> {l.safety.text}
                       </div>
                     )}
@@ -261,38 +261,38 @@ export function SimRunner({ runId, scenario: s, state: initial, mode, score: ini
           </div>
           <div className={clsx(tab !== "repair" && "hidden lg:block")}>
             <Card>
-              <div className="mb-3 flex items-center gap-2 font-semibold text-white">
+              <div className="mb-3 flex items-center gap-2 font-semibold text-fg">
                 <Wrench size={18} /> Repair
               </div>
               <div className="space-y-1.5">
                 {s.repairs.map((r) => (
                   <div key={r.id}>
                     {confirmRepair === r.id ? (
-                      <div className="flex items-center gap-2 rounded-xl border border-heat-400/40 bg-heat-500/10 p-2 text-sm">
-                        <span className="flex-1 text-white">Bill ${r.cost} and perform this repair?</span>
+                      <div className="flex items-center gap-2 rounded-xl border border-heat-200 bg-heat-50 p-2 text-sm">
+                        <span className="flex-1 text-fg">Bill ${r.cost} and perform this repair?</span>
                         <Button size="sm" variant="heat" disabled={busy} onClick={() => { setConfirmRepair(null); act({ t: "repair", r: r.id }); }}>Yes</Button>
                         <Button size="sm" variant="ghost" onClick={() => setConfirmRepair(null)}>No</Button>
                       </div>
                     ) : (
-                      <button disabled={busy} onClick={() => setConfirmRepair(r.id)} className="focus-ring flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-left text-sm text-slate-200 hover:bg-white/5">
+                      <button disabled={busy} onClick={() => setConfirmRepair(r.id)} className="focus-ring flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-left text-sm text-fg hover:bg-surface-2">
                         <span>{r.label}</span>
-                        <span className="shrink-0 text-slate-500">${r.cost}</span>
+                        <span className="shrink-0 text-subtle">${r.cost}</span>
                       </button>
                     )}
                   </div>
                 ))}
               </div>
-              <div className="mt-4 border-t border-white/10 pt-4">
+              <div className="mt-4 border-t border-line pt-4">
                 {!closing ? (
                   <Button className="w-full" onClick={() => setClosing(true)}>
                     Close ticket & submit diagnosis
                   </Button>
                 ) : (
                   <div className="space-y-2">
-                    <div className="text-sm font-semibold text-white">Root cause(s) you found:</div>
+                    <div className="text-sm font-semibold text-fg">Root cause(s) you found:</div>
                     {s.causes.map((c) => (
-                      <label key={c.id} className="flex cursor-pointer items-center gap-2 rounded-lg px-2 py-1.5 text-sm text-slate-200 hover:bg-white/5">
-                        <input type="checkbox" className="h-4 w-4 accent-sky-400" checked={causes.includes(c.id)} onChange={() => setCauses(causes.includes(c.id) ? causes.filter((x) => x !== c.id) : [...causes, c.id])} />
+                      <label key={c.id} className="flex cursor-pointer items-center gap-2 rounded-lg px-2 py-1.5 text-sm text-fg hover:bg-surface-2">
+                        <input type="checkbox" className="h-4 w-4 accent-brand-600" checked={causes.includes(c.id)} onChange={() => setCauses(causes.includes(c.id) ? causes.filter((x) => x !== c.id) : [...causes, c.id])} />
                         {c.label}
                       </label>
                     ))}
@@ -304,7 +304,7 @@ export function SimRunner({ runId, scenario: s, state: initial, mode, score: ini
                         Cancel
                       </Button>
                     </div>
-                    <p className="text-xs text-slate-500">Tip: did you verify the system works after your repair?</p>
+                    <p className="text-xs text-subtle">Tip: did you verify the system works after your repair?</p>
                   </div>
                 )}
               </div>
@@ -320,10 +320,10 @@ function Debrief({ s, score, award }: { s: PublicScenario; score: SimScore; awar
   return (
     <div className="mx-auto max-w-3xl space-y-5">
       <Card className="text-center">
-        <div className="text-sm text-slate-400">{s.title}</div>
-        <div className={clsx("mt-2 font-display text-6xl font-bold", score.passed ? "text-ok-400" : "text-bad-400")}>{score.grade}</div>
-        <div className="mt-1 text-lg text-white">{score.total}/100 · {score.passed ? "Call resolved" : "Needs another look"}</div>
-        <div className="mt-2 text-sm text-slate-400">
+        <div className="text-sm text-muted">{s.title}</div>
+        <div className={clsx("mt-2 font-display text-6xl font-bold", score.passed ? "text-ok-700" : "text-bad-700")}>{score.grade}</div>
+        <div className="mt-1 text-lg text-fg">{score.total}/100 · {score.passed ? "Call resolved" : "Needs another look"}</div>
+        <div className="mt-2 text-sm text-muted">
           {score.minutes} minutes on site · customer billed ${score.customerCost}
           {score.unnecessaryCost ? ` (incl. $${score.unnecessaryCost} in unnecessary repairs)` : ""}
         </div>
@@ -340,16 +340,16 @@ function Debrief({ s, score, award }: { s: PublicScenario; score: SimScore; awar
         )}
       </Card>
       <Card>
-        <h2 className="mb-3 font-display text-lg font-bold text-white">How you were scored</h2>
+        <h2 className="mb-3 font-display text-lg font-bold text-fg">How you were scored</h2>
         <div className="space-y-2">
           {score.parts.map((p) => (
-            <div key={p.key} className="flex items-start gap-3 rounded-xl bg-white/[0.03] p-3">
-              {p.earned === p.max ? <CheckCircle2 className="mt-0.5 shrink-0 text-ok-400" size={18} /> : p.earned === 0 ? <XCircle className="mt-0.5 shrink-0 text-bad-400" size={18} /> : <HelpCircle className="mt-0.5 shrink-0 text-volt-400" size={18} />}
+            <div key={p.key} className="flex items-start gap-3 rounded-xl bg-surface-2 p-3">
+              {p.earned === p.max ? <CheckCircle2 className="mt-0.5 shrink-0 text-ok-700" size={18} /> : p.earned === 0 ? <XCircle className="mt-0.5 shrink-0 text-bad-700" size={18} /> : <HelpCircle className="mt-0.5 shrink-0 text-volt-700" size={18} />}
               <div className="flex-1">
-                <div className="font-semibold text-white">{p.label}</div>
-                <div className="text-sm text-slate-400">{p.note}</div>
+                <div className="font-semibold text-fg">{p.label}</div>
+                <div className="text-sm text-muted">{p.note}</div>
               </div>
-              <div className="font-mono font-bold text-white">
+              <div className="font-mono font-bold text-fg">
                 {p.earned}/{p.max}
               </div>
             </div>
@@ -362,14 +362,14 @@ function Debrief({ s, score, award }: { s: PublicScenario; score: SimScore; awar
         )}
       </Card>
       <Card>
-        <h2 className="font-display text-lg font-bold text-white">The answer: {score.correctCauses.join(" + ")}</h2>
-        <p className="mt-2 leading-relaxed text-slate-300">{score.explanation}</p>
-        <h3 className="mt-4 font-semibold text-white">Why not something else?</h3>
+        <h2 className="font-display text-lg font-bold text-fg">The answer: {score.correctCauses.join(" + ")}</h2>
+        <p className="mt-2 leading-relaxed text-fg-2">{score.explanation}</p>
+        <h3 className="mt-4 font-semibold text-fg">Why not something else?</h3>
         <ul className="mt-2 space-y-2">
           {score.differentials.map((d) => (
-            <li key={d.cause} className="rounded-xl bg-white/[0.03] p-3 text-sm">
-              <span className="font-semibold text-white">{d.cause}: </span>
-              <span className="text-slate-300">{d.why}</span>
+            <li key={d.cause} className="rounded-xl bg-surface-2 p-3 text-sm">
+              <span className="font-semibold text-fg">{d.cause}: </span>
+              <span className="text-fg-2">{d.why}</span>
             </li>
           ))}
         </ul>

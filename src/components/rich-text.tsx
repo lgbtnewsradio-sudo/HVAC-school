@@ -8,11 +8,11 @@ export function RichText({ text }: { text: string }) {
   return (
     <>
       {parts.map((p, i) => {
-        if (p.startsWith("**") && p.endsWith("**")) return <strong key={i} className="font-semibold text-white">{p.slice(2, -2)}</strong>;
+        if (p.startsWith("**") && p.endsWith("**")) return <strong key={i} className="font-semibold text-fg">{p.slice(2, -2)}</strong>;
         if (p.startsWith("[[") && p.endsWith("]]")) {
           const term = p.slice(2, -2);
           return (
-            <button key={i} type="button" onClick={() => openGlossary(term)} className="focus-ring rounded font-semibold text-cool-300 underline decoration-cool-400/40 decoration-dotted underline-offset-4 hover:text-cool-200">
+            <button key={i} type="button" onClick={() => openGlossary(term)} className="focus-ring rounded font-semibold text-brand-700 underline decoration-brand-200 decoration-dotted underline-offset-4 hover:text-brand-700">
               {term}
             </button>
           );

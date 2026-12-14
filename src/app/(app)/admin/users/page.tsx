@@ -24,11 +24,11 @@ export default async function AdminUsers({ searchParams }: { searchParams: Promi
       <SectionTitle eyebrow="Administration" title="Users" />
       <AdminTabs active="users" />
       <form className="mb-4">
-        <input name="q" defaultValue={q} placeholder="Search by email or name…" className="focus-ring h-11 w-full max-w-md rounded-xl border border-white/10 bg-ink-800 px-3 text-white" aria-label="Search users" />
+        <input name="q" defaultValue={q} placeholder="Search by email or name…" className="focus-ring h-11 w-full max-w-md rounded-xl border border-line bg-surface px-3 text-fg" aria-label="Search users" />
       </form>
       <Card className="overflow-x-auto">
         <table className="w-full min-w-[640px] text-left text-sm">
-          <thead className="text-xs uppercase tracking-wider text-slate-500">
+          <thead className="text-xs uppercase tracking-wider text-subtle">
             <tr>
               <th className="pb-2">Learner</th>
               <th className="pb-2">XP</th>

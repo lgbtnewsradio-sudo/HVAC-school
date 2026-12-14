@@ -27,7 +27,7 @@ export default async function SimulatorPage() {
       </SectionTitle>
       {groups.map((lvl) => (
         <section key={lvl} className="mb-8">
-          <h2 className="mb-3 font-display text-lg font-bold text-white">{["", "Beginner calls", "Intermediate calls", "Advanced & multi-fault calls"][lvl]}</h2>
+          <h2 className="mb-3 font-display text-lg font-bold text-fg">{["", "Beginner calls", "Intermediate calls", "Advanced & multi-fault calls"][lvl]}</h2>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {scenarios
               .filter((s) => s.level === lvl)
@@ -36,16 +36,16 @@ export default async function SimulatorPage() {
                 const locked = s.pro && !pro;
                 return (
                   <Link key={s.id} href={locked ? "/pricing?from=sim" : `/simulator/${s.id}`} className="focus-ring group">
-                    <Card className="h-full transition group-hover:border-heat-400/40">
+                    <Card className="h-full transition group-hover:border-heat-200">
                       <div className="flex items-center gap-2">
                         <Pill tone={s.profile === "cooling" ? "cool" : "heat"}>{PROFILE_LABEL[s.profile]}</Pill>
                         {locked && <Pill tone="pro"><Sparkles size={12} /> Pro</Pill>}
                         {b && <Pill tone={b.best >= 80 ? "ok" : "slate"}>Best {b.best}</Pill>}
                       </div>
-                      <div className="mt-3 font-semibold text-white">{s.title}</div>
-                      <p className="mt-1 line-clamp-2 text-sm text-slate-400">&ldquo;{s.complaint}&rdquo;</p>
-                      <div className="mt-3 text-xs text-slate-500">{s.equipment.type}</div>
-                      {locked && <Lock size={14} className="mt-2 text-slate-500" />}
+                      <div className="mt-3 font-semibold text-fg">{s.title}</div>
+                      <p className="mt-1 line-clamp-2 text-sm text-muted">&ldquo;{s.complaint}&rdquo;</p>
+                      <div className="mt-3 text-xs text-subtle">{s.equipment.type}</div>
+                      {locked && <Lock size={14} className="mt-2 text-subtle" />}
                     </Card>
                   </Link>
                 );

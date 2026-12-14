@@ -30,13 +30,13 @@ export default async function LearnPage() {
                   {st.unlocked ? <Icon name={lvl.icon} size={28} /> : <Lock size={24} />}
                 </div>
                 <div className="min-w-0 flex-1">
-                  <div className="text-xs font-bold uppercase tracking-wider text-slate-400">Level {lvl.number} · {lvl.tagline}</div>
-                  <h2 className="font-display text-xl font-bold text-white">{lvl.title}</h2>
-                  <p className="text-sm text-slate-400">{lvl.description}</p>
+                  <div className="text-xs font-bold uppercase tracking-wider text-muted">Level {lvl.number} · {lvl.tagline}</div>
+                  <h2 className="font-display text-xl font-bold text-fg">{lvl.title}</h2>
+                  <p className="text-sm text-muted">{lvl.description}</p>
                 </div>
                 <div className="flex w-full items-center gap-3 sm:w-56">
                   <Progress value={(st.completed / Math.max(1, st.total)) * 100} label={`Level ${lvl.number} progress`} />
-                  <span className="shrink-0 text-sm text-slate-400">{st.completed}/{st.total}</span>
+                  <span className="shrink-0 text-sm text-muted">{st.completed}/{st.total}</span>
                 </div>
               </div>
               {st.unlocked ? (
@@ -45,11 +45,11 @@ export default async function LearnPage() {
                     const complete = done.has(l.id);
                     const locked = l.pro && !pro;
                     return (
-                      <Link key={l.id} href={locked ? "/pricing" : `/learn/${l.id}`} className="focus-ring group flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.02] p-3 hover:border-cool-400/40 hover:bg-white/[0.05]">
-                        {complete ? <CheckCircle2 className="shrink-0 text-ok-400" size={22} /> : locked ? <Sparkles className="shrink-0 text-fuchsia-300" size={22} /> : <PlayCircle className="shrink-0 text-cool-400" size={22} />}
+                      <Link key={l.id} href={locked ? "/pricing" : `/learn/${l.id}`} className="focus-ring group flex items-center gap-3 rounded-xl border border-line bg-surface-2 p-3 hover:border-brand-200 hover:bg-surface-2">
+                        {complete ? <CheckCircle2 className="shrink-0 text-ok-700" size={22} /> : locked ? <Sparkles className="shrink-0 text-fuchsia-700" size={22} /> : <PlayCircle className="shrink-0 text-brand-600" size={22} />}
                         <div className="min-w-0 flex-1">
-                          <div className="truncate font-semibold text-white">{l.title}</div>
-                          <div className="text-xs text-slate-400">{l.minutes} min{complete ? ` · best ${done.get(l.id)}%` : ""}</div>
+                          <div className="truncate font-semibold text-fg">{l.title}</div>
+                          <div className="text-xs text-muted">{l.minutes} min{complete ? ` · best ${done.get(l.id)}%` : ""}</div>
                         </div>
                         {locked && <Pill tone="pro">Pro</Pill>}
                       </Link>
@@ -57,11 +57,11 @@ export default async function LearnPage() {
                   })}
                 </div>
               ) : (
-                <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-white/[0.03] p-3 text-sm text-slate-400">
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-surface-2 p-3 text-sm text-muted">
                   <span>Locked — complete the previous level, or test out by passing its checkpoint.</span>
                 </div>
               )}
-              <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-white/5 pt-4">
+              <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-line pt-4">
                 {st.examPassed ? <Pill tone="ok">Checkpoint passed</Pill> : <Pill>Checkpoint · pass {lvl.passMark}%</Pill>}
                 {(st.unlocked || statuses[lvl.number - 2]?.unlocked) && (
                   <LinkButton href={`/exams/level:${st.unlocked ? lvl.id : LEVELS[lvl.number - 2].id}`} variant="ghost" size="sm">

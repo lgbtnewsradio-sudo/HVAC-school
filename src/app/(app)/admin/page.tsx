@@ -35,37 +35,37 @@ export default async function AdminHome() {
       <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6">
         {stats.map(([k, v]) => (
           <Card key={k as string}>
-            <div className="font-display text-3xl font-bold text-white">{v}</div>
-            <div className="text-xs text-slate-400">{k}</div>
+            <div className="font-display text-3xl font-bold text-fg">{v}</div>
+            <div className="text-xs text-muted">{k}</div>
           </Card>
         ))}
       </div>
       <div className="mt-6 grid gap-6 lg:grid-cols-2">
         <Card>
-          <h2 className="mb-3 font-semibold text-white">Newest learners</h2>
-          <ul className="divide-y divide-white/5 text-sm">
+          <h2 className="mb-3 font-semibold text-fg">Newest learners</h2>
+          <ul className="divide-y divide-line text-sm">
             {recent.map((r) => (
               <li key={r.email} className="flex justify-between py-2">
-                <span className="text-slate-200">{r.name}</span>
-                <span className="text-slate-500">{r.at.toLocaleDateString()}</span>
+                <span className="text-fg">{r.name}</span>
+                <span className="text-subtle">{r.at.toLocaleDateString()}</span>
               </li>
             ))}
           </ul>
         </Card>
         <Card>
-          <h2 className="mb-3 font-semibold text-white">Audit log</h2>
+          <h2 className="mb-3 font-semibold text-fg">Audit log</h2>
           {log.length ? (
-            <ul className="divide-y divide-white/5 text-sm">
+            <ul className="divide-y divide-line text-sm">
               {log.map((l) => (
                 <li key={l.id} className="flex justify-between gap-3 py-2">
-                  <span className="text-slate-200">{l.action}</span>
-                  <span className="truncate text-slate-400">{l.target}</span>
-                  <span className="shrink-0 text-slate-500">{l.createdAt.toLocaleString()}</span>
+                  <span className="text-fg">{l.action}</span>
+                  <span className="truncate text-muted">{l.target}</span>
+                  <span className="shrink-0 text-subtle">{l.createdAt.toLocaleString()}</span>
                 </li>
               ))}
             </ul>
           ) : (
-            <p className="text-sm text-slate-400">No admin activity yet.</p>
+            <p className="text-sm text-muted">No admin activity yet.</p>
           )}
         </Card>
       </div>

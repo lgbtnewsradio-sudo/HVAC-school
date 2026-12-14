@@ -23,12 +23,12 @@ export default async function LeaderboardPage() {
         {lb.rows.length ? (
           <ol>
             {lb.rows.map((r) => (
-              <li key={r.rank} className={clsx("flex items-center gap-4 rounded-xl px-4 py-3", r.you && "bg-cool-500/15")}>
-                <span className={clsx("w-8 text-center font-display text-lg font-bold", r.rank === 1 ? "text-volt-400" : r.rank <= 3 ? "text-slate-200" : "text-slate-500")}>{r.rank}</span>
-                <span className="flex-1 font-semibold text-white">
-                  {r.name} {r.you && <span className="text-xs text-cool-300">(you)</span>}
+              <li key={r.rank} className={clsx("flex items-center gap-4 rounded-xl px-4 py-3", r.you && "bg-brand-50")}>
+                <span className={clsx("w-8 text-center font-display text-lg font-bold", r.rank === 1 ? "text-volt-700" : r.rank <= 3 ? "text-fg" : "text-subtle")}>{r.rank}</span>
+                <span className="flex-1 font-semibold text-fg">
+                  {r.name} {r.you && <span className="text-xs text-brand-700">(you)</span>}
                 </span>
-                <span className="font-mono font-bold text-cool-300">{r.xp.toLocaleString()} XP</span>
+                <span className="font-mono font-bold text-brand-700">{r.xp.toLocaleString()} XP</span>
               </li>
             ))}
           </ol>
