@@ -27,8 +27,12 @@ export async function sessionToken(): Promise<string | undefined> {
 
 /** Current user for this request (deduplicated per render). */
 export const getCurrentUser = cache(async (): Promise<SessionUser | null> => {
+  // Read the cookie BEFORE opening the database: cookies() is what tells `next build` this page is
+  // dynamic. Touching the DB first made the build connect to (and migrate) production while prerendering.
+  const token = await sessionToken();
+  if (!token) return null;
   const db = await getDb();
-  return userForToken(db, await sessionToken());
+  return userForToken(db, token);
 });
 
 export async function requireUser(next?: string): Promise<SessionUser> {
