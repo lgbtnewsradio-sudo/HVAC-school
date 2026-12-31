@@ -49,6 +49,8 @@ function pathStats(levelNumbers: number[]) {
   return { lessons: lessons.length, hours: Math.max(1, Math.round(minutes / 60)) };
 }
 
+export const metadata = { alternates: { canonical: "/" } };
+
 export default function Landing() {
   const lessonCount = BASE_CURRICULUM.lessons.length;
   const questionCount = BASE_CURRICULUM.questions.size;

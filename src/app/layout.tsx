@@ -11,7 +11,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(BRAND.url),
   title: { default: `${BRAND.name} — ${BRAND.tagline}`, template: `%s · ${BRAND.name}` },
   description: BRAND.description,
-  openGraph: { title: BRAND.name, description: BRAND.description, type: "website" },
+  openGraph: { title: BRAND.name, description: BRAND.description, type: "website", siteName: BRAND.name },
+  twitter: { card: "summary_large_image", title: BRAND.name, description: BRAND.description },
 };
 
 export const viewport: Viewport = { themeColor: "#0b2545", width: "device-width", initialScale: 1 };
